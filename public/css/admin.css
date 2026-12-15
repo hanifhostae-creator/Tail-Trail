@@ -1,0 +1,23 @@
+/* Admin panel additions on top of style.css */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#0b2e31,#0e4f54)}
+.login form{width:min(420px,100%);background:var(--card);border-radius:24px;padding:32px;box-shadow:0 30px 60px rgba(0,0,0,.3);display:grid;gap:14px}
+.login .logo{justify-content:center;margin-bottom:6px}
+.dr.wide{width:min(620px,100%)}
+.dr .body{flex:1;overflow-y:auto;padding:18px 22px;display:grid;gap:16px;align-content:start}
+.dr .foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;font-size:15px}.dl dt{color:var(--mut);font-weight:700}.dl dd{margin:0}
+table.at tbody tr.click{cursor:pointer}table.at tbody tr.click:hover{background:var(--soft)}
+.thumb{width:48px;height:48px;flex:none;border-radius:10px;display:grid;place-items:center;padding:3px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.imgprev{width:120px;height:120px;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:var(--soft)}
+.imgprev img{width:100%;height:100%;object-fit:cover}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+.int{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.int:last-child{border-bottom:0}
+code.k{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:13px}
+.pill.Pending,.pill.Awaiting{background:var(--t3);color:var(--coral)}.pill.Cancelled{background:var(--soft);color:var(--mut)}
+.adm-w aside .who{font-size:13px;opacity:.75;padding:8px 12px;word-break:break-all}
+.mrow{display:grid;grid-template-columns:minmax(0,2fr) 80px minmax(0,1.4fr) 100px 110px 60px 50px 40px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow input,.mrow select{min-height:40px;padding:6px 8px}
+.mhead{font-size:13px;color:var(--mut);font-weight:800}
+@media(max-width:900px){.mrow{grid-template-columns:1fr 1fr}.mhead{display:none}}
