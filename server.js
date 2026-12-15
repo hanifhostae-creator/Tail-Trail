@@ -7,11 +7,10 @@ const cookieParser = require('cookie-parser');
 const config = require('./src/config');
 const { migrate, pool } = require('./src/db');
 
-const missing = ['DB_USER', 'DB_NAME', 'JWT_SECRET'].filter(k => !process.env[k]);
-if (missing.length) {
-  console.error(`Missing environment variables: ${missing.join(', ')}. Copy .env.example to .env (or add them in your host's panel).`);
-  process.exit(1);
-}
+// 'setup'  : no database details yet, so only the /setup page works.
+// 'db-error': details are saved but the database can't be reached; we keep retrying.
+// 'ready'  : the store is running.
+const state = { mode: config.dbConfigured ? 'starting' : 'setup', error: '' };
 
 const app = express();
 app.set('trust proxy', 1);
@@ -42,6 +41,17 @@ for (const m of ['get', 'post', 'put', 'patch', 'delete']) {
   };
 }
 
+app.use('/api/setup', require('./src/routes/setup')(state));
+app.use((req, res, next) => {
+  if (state.mode === 'ready' || req.path.startsWith('/setup') || /\.(css|js|svg|png|ico|woff2?)$/.test(req.path)) return next();
+  if (req.path.startsWith('/api/')) return res.status(503).json({ error: 'The store is not set up yet' });
+  if (state.mode === 'setup') return res.redirect('/setup/');
+  res.status(503).type('html').send(`<!DOCTYPE html><meta name="viewport" content="width=device-width"><title>Tail Trail</title>
+    <body style="font-family:system-ui;padding:40px;max-width:560px;margin:auto"><h1>We'll be right back</h1>
+    <p>The store can't reach its database right now. It tries again every 30 seconds.</p></body>`);
+});
+app.get('/setup', (req, res, next) => (req.originalUrl.split('?')[0] === '/setup' ? res.redirect('/setup/') : next()));
+app.use('/setup', (req, res, next) => (state.mode === 'setup' ? next() : res.redirect('/admin/')));
 app.use('/api', require('./src/routes/store'));
 app.use('/api/admin', require('./src/routes/admin'));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
@@ -50,7 +60,10 @@ fs.mkdirSync(config.uploadDir, { recursive: true });
 app.use('/uploads', express.static(config.uploadDir, { maxAge: '30d', immutable: true }));
 app.get('/admin', (req, res, next) => (req.originalUrl.split('?')[0] === '/admin' ? res.redirect('/admin/') : next()));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: config.production ? '1h' : 0 }));
-app.get('/healthz', async (req, res) => { await pool.query('SELECT 1'); res.json({ ok: true }); });
+app.get('/healthz', async (req, res) => {
+  if (state.mode !== 'ready') return res.status(503).json({ ok: false, mode: state.mode });
+  await pool.query('SELECT 1'); res.json({ ok: true });
+});
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', 'index.html')));
 
 app.use((err, req, res, next) => {
@@ -59,9 +72,19 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: err.expose ? err.message : 'Something went wrong. Please try again.' });
 });
 
-migrate()
-  .then(() => app.listen(config.port, () => console.log(`Tail Trail running on port ${config.port}`)))
-  .catch(e => {
-    console.error('Could not connect to the database. Check DB_HOST, DB_USER, DB_PASSWORD and DB_NAME.\n', e.message);
-    process.exit(1);
-  });
+app.listen(config.port, () => {
+  console.log(`Tail Trail running on port ${config.port}`);
+  if (state.mode === 'setup') console.log('No database details yet: open /setup in your browser to finish setting up.');
+  else start();
+});
+
+async function start() {
+  try {
+    await migrate();
+    state.mode = 'ready'; state.error = '';
+  } catch (e) {
+    state.mode = 'db-error'; state.error = e.message;
+    console.error('Could not connect to the database (retrying in 30s):', e.message);
+    setTimeout(start, 30000);
+  }
+}

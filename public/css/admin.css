@@ -21,3 +21,12 @@ code.k{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:13px}
 .mrow input,.mrow select{min-height:40px;padding:6px 8px}
 .mhead{font-size:13px;color:var(--mut);font-weight:800}
 @media(max-width:900px){.mrow{grid-template-columns:1fr 1fr}.mhead{display:none}}
+/* setup page */
+.login .setup{width:min(520px,100%);background:var(--card);border-radius:24px;padding:32px;box-shadow:0 30px 60px rgba(0,0,0,.3);display:grid;gap:14px}
+.setup .sh{font-size:17px;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--teal2)}
+.setup .two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.setup .btn{justify-content:center}
+.keys .fld small{color:var(--mut);font-size:13px}
+.keys .lock{font-size:12px;color:var(--mut);font-weight:700}
+[hidden]{display:none!important}
+.keys h4{font-size:15px;margin:6px 0 8px;color:var(--teal2)}.keys .cardset>div{display:grid;gap:10px;align-content:start}

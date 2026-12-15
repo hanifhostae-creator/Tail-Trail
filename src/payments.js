@@ -1,6 +1,13 @@
 const config = require('./config');
 
-const stripe = config.stripe.secret ? require('stripe')(config.stripe.secret) : null;
+// Made again whenever the secret key changes (it can be edited in the admin panel).
+let _stripe = null, _stripeKey = '';
+function getStripe() {
+  const key = config.stripe.secret;
+  if (!key) return null;
+  if (key !== _stripeKey) { _stripe = require('stripe')(key); _stripeKey = key; }
+  return _stripe;
+}
 const cents = n => Math.round(Number(n) * 100);
 
 async function stripeCheckout({ base, order, items }) {
@@ -14,7 +21,7 @@ async function stripeCheckout({ base, order, items }) {
     if (order.shipping > 0) line_items.push(line(`Shipping · ${order.shipping_method}`, cents(order.shipping)));
     for (const [label, amt] of order.tax_lines) if (amt > 0) line_items.push(line(label, cents(amt)));
   }
-  const session = await stripe.checkout.sessions.create({
+  const session = await getStripe().checkout.sessions.create({
     mode: 'payment',
     customer_email: order.email,
     client_reference_id: order.order_no,
@@ -28,7 +35,7 @@ async function stripeCheckout({ base, order, items }) {
 }
 
 async function stripeVerify(sessionId) {
-  const s = await stripe.checkout.sessions.retrieve(sessionId);
+  const s = await getStripe().checkout.sessions.retrieve(sessionId);
   return { paid: s.payment_status === 'paid', orderNo: s.metadata?.order_no, ref: s.payment_intent || s.id, amount: s.amount_total };
 }
 
@@ -78,8 +85,8 @@ async function paypalCapture(paypalOrderId) {
 }
 
 module.exports = {
-  stripe,
-  stripeReady: () => !!stripe,
+  get stripe() { return getStripe(); },
+  stripeReady: () => !!config.stripe.secret,
   paypalReady: () => !!(config.paypal.clientId && config.paypal.secret),
   stripeCheckout, stripeVerify, paypalCheckout, paypalCapture,
 };

@@ -5,14 +5,22 @@ const bcrypt = require('bcryptjs');
 const config = require('./config');
 const { SEED_PRODUCTS, DEFAULT_SETTINGS } = require('./catalog');
 
-const pool = mysql.createPool({
-  ...config.db,
-  waitForConnections: true,
-  connectionLimit: 10,
-  charset: 'utf8mb4',
-  decimalNumbers: true,
-  timezone: 'Z',
-});
+// The pool is made the first time it is needed, so the server can start before
+// the database details are known (the /setup page fills them in).
+const POOL_OPTS = { waitForConnections: true, connectionLimit: 10, charset: 'utf8mb4', decimalNumbers: true, timezone: 'Z' };
+let _pool = null;
+const getPool = () => (_pool ||= mysql.createPool({ ...config.db, ...POOL_OPTS }));
+const pool = {
+  query: (...a) => getPool().query(...a),
+  getConnection: () => getPool().getConnection(),
+};
+
+// Try a set of database details without keeping the connection.
+async function testConnection(db) {
+  const conn = await mysql.createConnection({ ...db, charset: 'utf8mb4', connectTimeout: 10000 });
+  try { await conn.query('SELECT 1'); } finally { await conn.end(); }
+}
+async function resetPool() { const p = _pool; _pool = null; if (p) await p.end().catch(() => {}); }
 
 async function q(sql, params) {
   const [rows] = await pool.query(sql, params);
@@ -53,7 +61,7 @@ async function allSettings() {
   return out;
 }
 
-async function migrate({ log = console.log } = {}) {
+async function migrate({ log = console.log, admin = config.admin } = {}) {
   const sql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8')
     .replace(/^--.*$/gm, '')
     .split(';').map(s => s.trim()).filter(Boolean);
@@ -77,14 +85,14 @@ async function migrate({ log = console.log } = {}) {
 
   const [{ n: admins }] = await q('SELECT COUNT(*) n FROM admins');
   if (!admins) {
-    if (config.admin.email && config.admin.password) {
+    if (admin.email && admin.password) {
       await q('INSERT INTO admins (email, name, password_hash) VALUES (?,?,?)',
-        [config.admin.email.toLowerCase(), 'Owner', await bcrypt.hash(config.admin.password, 12)]);
-      log(`Created admin account ${config.admin.email}`);
+        [admin.email.toLowerCase(), 'Owner', await bcrypt.hash(admin.password, 12)]);
+      log(`Created admin account ${admin.email}`);
     } else {
-      log('WARNING: no admin account yet. Set ADMIN_EMAIL and ADMIN_PASSWORD and restart.');
+      log('WARNING: no admin account yet. Open /setup to create one.');
     }
   }
 }
 
-module.exports = { pool, q, tx, json, getSetting, setSetting, allSettings, migrate };
+module.exports = { pool, testConnection, resetPool, q, tx, json, getSetting, setSetting, allSettings, migrate };

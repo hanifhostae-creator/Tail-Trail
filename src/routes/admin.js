@@ -25,7 +25,7 @@ router.post('/login', loginLimit, async (req, res) => {
   if (!a || !(await bcrypt.compare(String(req.body.password || ''), a.password_hash))) return res.status(401).json({ error: 'Wrong email or password' });
   await q('UPDATE admins SET last_login_at=NOW() WHERE id=?', [a.id]);
   const token = jwt.sign({ id: a.id }, config.jwtSecret, { expiresIn: '7d' });
-  res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'strict', secure: config.production, maxAge: 7 * 864e5, path: '/' });
+  res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'strict', secure: req.secure, maxAge: 7 * 864e5, path: '/' });
   res.json({ email: a.email, name: a.name });
 });
 
@@ -216,6 +216,51 @@ router.put('/settings/:key', async (req, res) => {
     await setSetting('payments', { card: !!b.card, paypal: !!b.paypal, etransfer: !!b.etransfer, etransferEmail: str(b.etransferEmail, 190), etransferNote: str(b.etransferNote, 500) });
   } else return res.status(404).json({ error: 'Unknown setting' });
   res.json({ ok: true });
+});
+
+/* API keys (Stripe, PayPal, email). Saved in the private settings file on the server,
+   never in the database, and only shown back masked. A blank field keeps the saved value. */
+const KEY_FIELDS = {
+  stripeSecret: ['STRIPE_SECRET_KEY', true], stripeWebhookSecret: ['STRIPE_WEBHOOK_SECRET', true],
+  paypalClientId: ['PAYPAL_CLIENT_ID', false], paypalSecret: ['PAYPAL_CLIENT_SECRET', true], paypalMode: ['PAYPAL_MODE', false],
+  smtpHost: ['SMTP_HOST', false], smtpPort: ['SMTP_PORT', false], smtpUser: ['SMTP_USER', false], smtpPassword: ['SMTP_PASSWORD', true],
+  mailFrom: ['MAIL_FROM', false], notifyEmail: ['ORDER_NOTIFY_EMAIL', false], appUrl: ['APP_URL', false],
+};
+const mask = v => (!v ? '' : (v.match(/^(sk_live_|sk_test_|rk_live_|rk_test_|whsec_)/)?.[0] || '') + '••••••' + (v.length >= 16 ? v.slice(-4) : ''));
+const current = () => ({
+  stripeSecret: config.stripe.secret, stripeWebhookSecret: config.stripe.webhookSecret, paypalClientId: config.paypal.clientId,
+  paypalSecret: config.paypal.secret, paypalMode: config.paypal.mode, smtpHost: config.smtp.host, smtpPort: String(config.smtp.port),
+  smtpUser: config.smtp.user, smtpPassword: config.smtp.password, mailFrom: config.smtp.from, notifyEmail: config.notifyEmail, appUrl: config.appUrl,
+});
+router.get('/keys', (req, res) => {
+  const cur = current(), out = {};
+  for (const [k, [envName, secret]] of Object.entries(KEY_FIELDS)) {
+    out[k] = { value: secret ? '' : cur[k], masked: secret ? mask(cur[k]) : '', set: !!cur[k], lockedByEnv: config.fromEnv(envName) };
+  }
+  res.json(out);
+});
+router.put('/keys', (req, res) => {
+  const b = req.body || {}, patch = {};
+  for (const [k, [envName, secret]] of Object.entries(KEY_FIELDS)) {
+    if (!(k in b) || config.fromEnv(envName)) continue;
+    const v = str(b[k], 300);
+    if (secret && !v) { if (b[k + 'Clear']) patch[k] = null; continue; }
+    patch[k] = v || null;
+  }
+  if (patch.paypalMode && !['live', 'sandbox'].includes(patch.paypalMode)) return res.status(400).json({ error: 'PayPal mode must be live or sandbox' });
+  if (patch.stripeSecret && !/^(sk|rk)_(test|live)_/.test(patch.stripeSecret)) return res.status(400).json({ error: 'The Stripe secret key starts with sk_live_ or sk_test_' });
+  if (patch.stripeWebhookSecret && !patch.stripeWebhookSecret.startsWith('whsec_')) return res.status(400).json({ error: 'The Stripe webhook secret starts with whsec_' });
+  if (patch.smtpPort && !/^\d{2,5}$/.test(patch.smtpPort)) return res.status(400).json({ error: 'Email port must be a number, usually 465' });
+  if (patch.appUrl) patch.appUrl = patch.appUrl.replace(/\/+$/, '');
+  if (patch.appUrl && !/^https?:\/\/[^\s/]+$/.test(patch.appUrl)) return res.status(400).json({ error: 'Website address looks like https://tailtrail.co' });
+  config.saveLocal(patch);
+  res.json({ ok: true });
+});
+
+router.post('/keys/test-email', async (req, res) => {
+  if (!mail.enabled()) return res.status(400).json({ error: 'Save the email settings first' });
+  const ok = await mail.sendTest(req.admin.email);
+  res.status(ok ? 200 : 502).json(ok ? { ok: true } : { error: 'Could not send. Check the email host, user and password.' });
 });
 
 module.exports = router;

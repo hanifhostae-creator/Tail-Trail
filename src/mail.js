@@ -2,16 +2,19 @@ const nodemailer = require('nodemailer');
 const config = require('./config');
 const { trackingUrl } = require('./pricing');
 
-let transport = null;
-if (config.smtp.host && config.smtp.user) {
-  transport = nodemailer.createTransport({
-    host: config.smtp.host,
-    port: config.smtp.port,
-    secure: config.smtp.port === 465,
-    auth: { user: config.smtp.user, pass: config.smtp.password },
-  });
+// Made again whenever the email settings change (they can be edited in the admin panel).
+let _transport = null, _sig = '';
+function transport() {
+  const c = config.smtp;
+  if (!c.host || !c.user) return null;
+  const sig = JSON.stringify(c);
+  if (sig !== _sig) {
+    _transport = nodemailer.createTransport({ host: c.host, port: c.port, secure: c.port === 465, auth: { user: c.user, pass: c.password } });
+    _sig = sig;
+  }
+  return _transport;
 }
-const enabled = () => !!transport;
+const enabled = () => !!transport();
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => '$' + Number(n || 0).toFixed(2);
@@ -38,9 +41,9 @@ function itemsTable(order, items) {
 }
 
 async function send(to, subject, html) {
-  if (!transport || !to) return false;
+  if (!enabled() || !to) return false;
   try {
-    await transport.sendMail({ from: `Tail Trail <${config.smtp.from}>`, to, subject, html });
+    await transport().sendMail({ from: `Tail Trail <${config.smtp.from}>`, to, subject, html });
     return true;
   } catch (e) {
     console.error('Email failed:', e.message);
@@ -52,6 +55,9 @@ const orderUrl = (base, o) => `${base}/?order=${encodeURIComponent(o.order_no)}&
 
 module.exports = {
   enabled,
+  sendTest(to) {
+    return send(to, 'Tail Trail test email', layout('Email is working', '<p>Your store can now send order emails.</p>'));
+  },
   orderConfirmed(base, o, items) {
     return send(o.email, `Order ${o.order_no} confirmed`, layout(`Thank you, ${o.first_name}!`,
       `<p>Your order <b>${esc(o.order_no)}</b> is confirmed. We'll email you the tracking number when it ships.</p>

@@ -126,22 +126,39 @@ const readMethods=()=>[...document.querySelectorAll('#mlist .mrow')].map(r=>({id
 
 /* payments */
 async function vPayments(){
- const s=await api('/api/admin/settings'),p=s.payments,i=s.integrations;
+ const [s,k]=await Promise.all([api('/api/admin/settings'),api('/api/admin/keys')]),p=s.payments,i=s.integrations;
  const st=(ok,txt)=>`<span class="stat ${ok?'on':''}">${ok?ic('check'):''}${txt}</span>`;
+ const key=(id,label,hint='',secret=false,ph='')=>{const f=k[id];const lock=f.lockedByEnv?'<span class="lock"> · set in hosting panel</span>':'';
+  return `<div class="fld"><label for="k_${id}">${label}${lock}</label><input id="k_${id}" ${secret?'type="password" autocomplete="new-password"':'autocomplete="off"'} ${f.lockedByEnv?'disabled':''} value="${secret?'':esc(f.value)}" placeholder="${secret&&f.set?'Saved: '+esc(f.masked)+' (leave blank to keep)':esc(ph)}">${hint?`<small>${hint}</small>`:''}</div>`};
  return `<div class="ahead"><h1>Payments</h1></div>
- <div class="note">Secret keys are never typed into this panel. They are set as environment variables in your hosting panel (Hostinger: Websites → your Node.js app → Settings → Environment variables), then the app is restarted. See README.md for each name.</div>
  <div class="cardset"><div class="pan"><h3>Connections</h3>
- <div class="int"><span><b>Stripe</b><div class="mut small">Cards, Apple Pay, Google Pay · <code class="k">STRIPE_SECRET_KEY</code></div></span>${st(i.stripe,i.stripe?i.stripeMode+' mode':'Not connected')}</div>
- <div class="int"><span><b>Stripe webhook</b><div class="mut small">${esc(i.appUrl)}/api/webhooks/stripe · <code class="k">STRIPE_WEBHOOK_SECRET</code></div></span>${st(i.stripeWebhook,i.stripeWebhook?'Connected':'Recommended')}</div>
- <div class="int"><span><b>PayPal</b><div class="mut small"><code class="k">PAYPAL_CLIENT_ID</code> + <code class="k">PAYPAL_CLIENT_SECRET</code></div></span>${st(i.paypal,i.paypal?i.paypalMode:'Not connected')}</div>
- <div class="int"><span><b>Order emails</b><div class="mut small"><code class="k">SMTP_HOST</code>, <code class="k">SMTP_USER</code>, <code class="k">SMTP_PASSWORD</code></div></span>${st(i.email,i.email?'Connected':'Not connected')}</div></div>
+ <div class="int"><span><b>Stripe</b><div class="mut small">Cards, Apple Pay, Google Pay</div></span>${st(i.stripe,i.stripe?i.stripeMode+' mode':'Not connected')}</div>
+ <div class="int"><span><b>Stripe webhook</b><div class="mut small">${esc(i.appUrl)}/api/webhooks/stripe</div></span>${st(i.stripeWebhook,i.stripeWebhook?'Connected':'Recommended')}</div>
+ <div class="int"><span><b>PayPal</b></span>${st(i.paypal,i.paypal?i.paypalMode:'Not connected')}</div>
+ <div class="int"><span><b>Order emails</b></span>${st(i.email,i.email?'Connected':'Not connected')}</div></div>
  <form class="pan" data-f="paysave"><h3>Payment methods at checkout</h3>
  <label class="chk"><input type="checkbox" id="pcard" ${p.card?'checked':''}> Card, Apple Pay &amp; Google Pay (Stripe)</label>
  <label class="chk"><input type="checkbox" id="ppp" ${p.paypal?'checked':''}> PayPal</label>
  <label class="chk"><input type="checkbox" id="pet" ${p.etransfer?'checked':''}> Interac e-Transfer</label>
  <div class="fld" style="margin-top:10px"><label for="petm">e-Transfer email</label><input id="petm" type="email" value="${esc(p.etransferEmail)}" placeholder="payments@tailtrail.co"></div>
  <div class="fld"><label for="petn">e-Transfer instructions</label><textarea id="petn" rows="3">${esc(p.etransferNote)}</textarea></div>
- <p class="mut small">A method shows at checkout only when it is ticked here and connected.</p><button class="btn s">Save payment settings</button></form></div>`;
+ <p class="mut small">A method shows at checkout only when it is ticked here and connected.</p><button class="btn s">Save payment settings</button></form></div>
+ <form class="pan keys" data-f="keysave" style="margin-top:18px"><h3>API keys</h3>
+ <p class="mut small" style="margin-top:0">Saved privately on your server, never shown in full again. Leave a secret field blank to keep what is saved.</p>
+ <div class="cardset">
+ <div><h4>Stripe</h4>${key('stripeSecret','Secret key','Stripe dashboard → Developers → API keys. Starts with sk_live_ (or sk_test_ to try it out).',true,'sk_live_…')}
+ ${key('stripeWebhookSecret','Webhook signing secret','Developers → Webhooks → add endpoint '+esc(i.appUrl)+'/api/webhooks/stripe, event checkout.session.completed. Starts with whsec_.',true,'whsec_…')}</div>
+ <div><h4>PayPal</h4>${key('paypalClientId','Client ID','developer.paypal.com → Apps &amp; Credentials → your app.',false)}
+ ${key('paypalSecret','Secret','',true)}
+ <div class="fld"><label for="k_paypalMode">Mode${k.paypalMode.lockedByEnv?'<span class="lock"> · set in hosting panel</span>':''}</label><select id="k_paypalMode" ${k.paypalMode.lockedByEnv?'disabled':''}><option value="live" ${k.paypalMode.value==='live'?'selected':''}>Live (real payments)</option><option value="sandbox" ${k.paypalMode.value!=='live'?'selected':''}>Sandbox (testing)</option></select></div></div>
+ <div><h4>Order emails</h4>${key('smtpHost','Email server','Hostinger email: smtp.hostinger.com',false,'smtp.hostinger.com')}
+ ${key('smtpPort','Port','Usually 465',false,'465')}
+ ${key('smtpUser','Email address','The mailbox that sends order emails, e.g. orders@tailtrail.co',false,'orders@tailtrail.co')}
+ ${key('smtpPassword','Mailbox password','',true)}
+ ${key('notifyEmail','Send new-order alerts to','Leave blank to use the store email',false)}</div>
+ <div><h4>Website</h4>${key('appUrl','Website address','Used in links inside emails and payment pages',false,'https://tailtrail.co')}</div>
+ </div>
+ <div class="row" style="gap:10px;justify-content:flex-start;margin-top:8px"><button class="btn s">Save keys</button>${i.email?'<button type="button" class="btn" data-a="testmail">Send a test email</button>':''}</div></form>`;
 }
 
 /* settings & account */
@@ -179,6 +196,7 @@ document.addEventListener('click',async e=>{
  try{
  if(a==='close')panel(false);
  else if(a==='logout'){e.preventDefault();await api('/api/admin/logout',{method:'POST'});me=null;root.innerHTML=loginView()}
+ else if(a==='testmail'){b.disabled=true;try{await api('/api/admin/keys/test-email',{method:'POST'});toast('Test email sent to '+me.email)}finally{b.disabled=false}}
  else if(a==='order')await openOrder(b.dataset.no);
  else if(a==='opage'){of.page+= +b.dataset.d;refresh()}
  else if(a==='pedit')openProduct(+b.dataset.id);
@@ -214,6 +232,8 @@ document.addEventListener('submit',async e=>{
   await api('/api/admin/products'+(id?'/'+id:''),{method:id?'PUT':'POST',body});toast('Product saved');panel(false);refresh()}
  else if(f==='dadd'){await api('/api/admin/discounts',{method:'POST',body:{code:v('dcode'),percent:+v('dpct')}});toast('Code added');refresh()}
  else if(f==='ssave'){await api('/api/admin/settings/shipping',{method:'PUT',body:{freeCA:+v('fca'),freeUS:+v('fus'),handlingNote:v('hn'),methods:readMethods()}});toast('Shipping saved');refresh()}
+ else if(f==='keysave'){const body={};for(const el of e.target.querySelectorAll('[id^="k_"]:not([disabled])'))body[el.id.slice(2)]=el.value.trim();
+  await api('/api/admin/keys',{method:'PUT',body});toast('Keys saved');refresh()}
  else if(f==='paysave'){await api('/api/admin/settings/payments',{method:'PUT',body:{card:ck('pcard'),paypal:ck('ppp'),etransfer:ck('pet'),etransferEmail:v('petm'),etransferNote:v('petn')}});toast('Payment settings saved');refresh()}
  else if(f==='storesave'){await api('/api/admin/settings/store',{method:'PUT',body:{name:v('sn'),email:v('se'),phone:v('sp'),address:v('sa'),announcement:v('sann'),trademark:v('stm'),application:v('sap'),registered:v('srg')}});toast('Settings saved')}
  else if(f==='pw'){await api('/api/admin/password',{method:'POST',body:{current:v('pw1'),next:v('pw2')}});e.target.reset();toast('Password updated')}

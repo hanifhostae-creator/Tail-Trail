@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Set up Tail Trail</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="adm">
+<div class="login">
+  <form id="setup" class="setup" novalidate>
+    <div style="text-align:center"><b style="font-family:Fredoka,sans-serif;font-size:28px;color:var(--teal2)">Tail Trail</b></div>
+    <h2 style="text-align:center;font-size:24px;margin:0">Set up your store</h2>
+    <p class="mut small" style="margin:0;text-align:center">This page appears only once. Fill it in right after you deploy.</p>
+    <div class="alert" id="err" hidden></div>
+
+    <h3 class="sh">1 · MySQL database</h3>
+    <p class="mut small" style="margin:0">From hPanel → Databases → Management. Copy the full names shown there (they start with something like <b>u123456789_</b>).</p>
+    <div class="fld"><label for="dbName">Database name</label><input id="dbName" required autocomplete="off" placeholder="u123456789_tailtrail"></div>
+    <div class="fld"><label for="dbUser">Database user</label><input id="dbUser" required autocomplete="off" placeholder="u123456789_admin"></div>
+    <div class="fld"><label for="dbPassword">Database password</label><input id="dbPassword" type="password" autocomplete="new-password"></div>
+    <div class="two">
+      <div class="fld"><label for="dbHost">Host</label><input id="dbHost" value="localhost"></div>
+      <div class="fld"><label for="dbPort">Port</label><input id="dbPort" value="3306" inputmode="numeric"></div>
+    </div>
+
+    <h3 class="sh">2 · Your admin login</h3>
+    <div class="fld"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" required autocomplete="username"></div>
+    <div class="fld"><label for="adminPassword">Admin password (10+ characters)</label><input id="adminPassword" type="password" required minlength="10" autocomplete="new-password"></div>
+
+    <h3 class="sh">3 · Website address</h3>
+    <div class="fld"><label for="appUrl">Address</label><input id="appUrl" placeholder="https://tailtrail.co"></div>
+
+    <button class="btn p" id="go">Connect and finish setup</button>
+  </form>
+  <div id="done" class="setup card-done" hidden>
+    <h2 style="font-size:26px;margin:0">Your store is ready 🎉</h2>
+    <p>Sign in to the admin panel with the email and password you just chose. Add your Stripe, PayPal and email keys under <b>Payments</b>.</p>
+    <a class="btn p" href="/admin/">Open the admin panel</a>
+    <a class="btn" href="/">View the store</a>
+  </div>
+</div>
+<script src="/js/setup.js"></script>
+</body>
+</html>
