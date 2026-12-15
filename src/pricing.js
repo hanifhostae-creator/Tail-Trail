@@ -50,7 +50,11 @@ const TRACK_URL = {
   ups: n => `https://www.ups.com/track?tracknum=${encodeURIComponent(n)}`,
   usps: n => `https://tools.usps.com/go/TrackConfirmAction?tLabels=${encodeURIComponent(n)}`,
   fedex: n => `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(n)}`,
+  canpar: n => `https://www.canpar.com/en/tracking/track.htm?barcode=${encodeURIComponent(n)}`,
+  dhl: n => `https://www.dhl.com/ca-en/home/tracking.html?tracking-id=${encodeURIComponent(n)}`,
+  intelcom: n => `https://intelcomexpress.com/en/tracking?tracking-id=${encodeURIComponent(n)}`,
 };
+const CARRIERS = { canadapost: 'Canada Post', purolator: 'Purolator', ups: 'UPS', fedex: 'FedEx', canpar: 'Canpar', dhl: 'DHL Express', intelcom: 'Intelcom', usps: 'USPS' };
 const trackingUrl = (carrier, number) => (number && TRACK_URL[carrier] ? TRACK_URL[carrier](number) : '');
 
-module.exports = { TAX, US_STATES, r2, totals, shippingOptions, unitPrice, trackingUrl };
+module.exports = { TAX, US_STATES, r2, totals, shippingOptions, unitPrice, trackingUrl, CARRIERS };

@@ -19,11 +19,11 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
+      scriptSrc: ["'self'", 'https://www.googletagmanager.com', 'https://connect.facebook.net'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-      connectSrc: ["'self'"],
+      connectSrc: ["'self'", 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', 'https://www.facebook.com'],
       formAction: ["'self'"],
       frameAncestors: ["'none'"],
       upgradeInsecureRequests: config.production ? [] : null,
@@ -59,12 +59,18 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 fs.mkdirSync(config.uploadDir, { recursive: true });
 app.use('/uploads', express.static(config.uploadDir, { maxAge: '30d', immutable: true }));
 app.get('/admin', (req, res, next) => (req.originalUrl.split('?')[0] === '/admin' ? res.redirect('/admin/') : next()));
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: config.production ? '1h' : 0 }));
+const seo = require('./src/seo');
+app.get('/sitemap.xml', seo.sitemap);
+app.get('/robots.txt', seo.robots);
+for (const dir of ['admin', 'setup']) app.get(`/${dir}/`, (req, res) => res.sendFile(path.join(__dirname, 'public', dir, 'index.html')));
+app.get(['/', '/index.html'], seo.page);
+app.use(express.static(path.join(__dirname, 'public'), { index: false, maxAge: config.production ? '1h' : 0 }));
 app.get('/healthz', async (req, res) => {
   if (state.mode !== 'ready') return res.status(503).json({ ok: false, mode: state.mode });
   await pool.query('SELECT 1'); res.json({ ok: true });
 });
-app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', 'index.html')));
+// Every other address is a storefront page: the server fills in its search-engine tags (404 when unknown).
+app.use((req, res, next) => (req.method === 'GET' ? seo.page(req, res) : next()));
 
 app.use((err, req, res, next) => {
   console.error(err);

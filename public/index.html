@@ -1,54 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tail Trail | Pet supplies for dogs and cats in Canada</title>
 <meta name="description" content="Tail Trail® sells food, treats, toys, beds and walking gear for dogs and cats, shipped across Canada and to the United States with tracking.">
 <meta name="theme-color" content="#0e4f54">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/pro.css">
 </head>
 <body>
+<a class="skip" href="#app">Skip to content</a>
 <div class="ann" id="ann" hidden></div>
 <header class="hd">
  <div class="w hrow">
-  <a href="#home" class="logo" aria-label="Tail Trail home"><span id="lg"></span><b>Tail Trail</b><sup>®</sup></a>
-  <form class="sr" data-f="search" role="search"><input id="q" type="search" placeholder="Search dog food, cat toys, beds…" aria-label="Search products"><button aria-label="Search" id="qbtn"></button></form>
+  <a href="/" class="logo" aria-label="Tail Trail home"><span id="lg"></span><b>Tail Trail</b><sup>®</sup></a>
+  <form class="sr" data-f="search" role="search" action="/search"><input id="q" name="q" type="search" placeholder="Search dog food, cat toys, beds…" aria-label="Search products" autocomplete="off"><button aria-label="Search" id="qbtn"></button><div class="sugg" id="sugg" hidden></div></form>
   <div class="acts">
-   <a href="#track" class="ib" id="trk"><span class="t">Track order</span></a>
-   <a href="#wishlist" class="ib" id="wl" aria-label="Wishlist"><span class="badge" id="wc"></span></a>
-   <button class="ib" data-a="cart-open" id="cb" aria-label="Open cart"><span class="badge" id="cc"></span></button>
+   <a href="/track" class="ib" id="trk"><span class="t">Track order</span></a>
+   <a href="/wishlist" class="ib" id="wl" aria-label="Wishlist"><span class="badge" id="wc"></span></a>
+   <button class="ib cartb" data-a="cart-open" id="cb" aria-label="Open cart"><span class="badge" id="cc"></span></button>
   </div>
  </div>
- <nav class="cats w scroll" id="nav">
-  <a href="#shop-dog">Dogs</a><a href="#shop-cat">Cats</a><a href="#c-food">Food</a><a href="#c-treats">Treats</a><a href="#c-toys">Toys</a><a href="#c-beds">Beds &amp; furniture</a><a href="#c-walk">Leashes &amp; collars</a><a href="#c-litter">Litter</a><a href="#c-groom">Grooming</a><a href="#c-travel">Travel</a><a href="#deals" class="deal">Deals</a><a href="#help">Help</a>
+ <nav class="cats w scroll" id="nav" aria-label="Main">
+  <a href="/shop/dogs" data-i="dog">Dogs</a><a href="/shop/cats" data-i="cat">Cats</a><a href="/c/food">Food</a><a href="/c/treats">Treats</a><a href="/c/toys">Toys</a><a href="/c/beds">Beds</a><a href="/c/walk">Leashes &amp; collars</a><a href="/c/health">Health</a><a href="/c/apparel">Clothing</a><a href="/c/litter">Litter</a><a href="/c/groom">Grooming</a><a href="/deals" class="deal" data-i="bolt">Deals</a><a href="/help">Help</a>
  </nav>
 </header>
 
-<main id="app"><div class="w band loading"><span class="spin"></span> Loading the store…</div></main>
+<main id="app"><!--SSR--><div class="w band loading"><span class="spin"></span> Loading the store…</div></main>
 
 <section class="trustb"><div class="w"><div class="trust" id="trust"></div></div></section>
-<footer>
- <div class="w cols">
-  <div>
-   <a href="#home" class="logo"><span id="lg2"></span><b>Tail Trail</b></a>
-   <p>Everything dogs and cats need, from food and treats to beds and travel gear. Shipped across Canada and to the United States.</p>
-   <a href="#help" data-i="mail" id="femail">hello@tailtrail.co</a><a href="#help" data-i="leaf">Proudly Canadian · Reg. TM</a>
+<footer class="ft">
+ <div class="w ftop">
+  <div class="fbrand">
+   <a href="/" class="logo"><span id="lg2"></span><b>Tail Trail</b><sup>®</sup></a>
+   <p id="ftag">Everything dogs and cats need, from food and treats to beds and travel gear. Shipped across Canada and to the United States.</p>
+   <div class="soc" id="soc"></div>
   </div>
-  <div><h4>Shop</h4><a href="#shop-dog" data-i="dog">Dogs</a><a href="#shop-cat" data-i="cat">Cats</a><a href="#c-food" data-i="bowl">Food &amp; treats</a><a href="#deals" data-i="tag">Deals</a><a href="#shop" data-i="grid">All products</a></div>
-  <div><h4>Help</h4><a href="#track" data-i="arw">Track your order</a><a href="#help" data-i="arw">Shipping</a><a href="#help" data-i="arw">Returns</a><a href="#help" data-i="arw">FAQ</a></div>
-  <div><h4>Company</h4><a href="#help" data-i="arw">About Tail Trail</a><a href="#help" data-i="arw">Contact us</a><a href="#help" data-i="arw">Returns policy</a></div>
+  <div><h4>Shop</h4><a href="/shop/dogs" data-i="dog">Dogs</a><a href="/shop/cats" data-i="cat">Cats</a><a href="/c/food" data-i="food">Food</a><a href="/c/treats" data-i="treats">Treats &amp; chews</a><a href="/c/toys" data-i="toys">Toys</a><a href="/deals" data-i="bolt">Deals</a><a href="/shop" data-i="grid">All products</a></div>
+  <div><h4>Help</h4><a href="/track" data-i="truck">Track your order</a><a href="/help#shipping" data-i="box">Shipping</a><a href="/help#returns" data-i="ret">Returns &amp; refunds</a><a href="/help#faq" data-i="chat">FAQ</a><a href="/help#contact" data-i="mail">Contact us</a></div>
+  <div class="fcontact"><h4>Contact</h4><div id="fcontact"></div></div>
  </div>
- <div class="w payrow"><span>Secure payments with</span><div class="pays" id="pays"></div></div>
- <div class="w legal"><span>© 2026 Tail Trail. All prices in Canadian dollars.</span><span>Tail Trail® is a registered trademark in Canada, Reg. No. TMA 1,376,011</span></div>
+ <div class="w payrow"><span>Secure payments</span><div class="pays" id="pays"></div></div>
+ <div class="w legal"><span>© <span id="yr">2026</span> Tail Trail. All prices in Canadian dollars.</span><span>Tail Trail® is a registered trademark in Canada, Reg. No. <span id="tmno">TMA 1,376,011</span></span></div>
 </footer>
 
 <div class="ov" id="ov" data-a="cart-close"></div>
 <aside class="dr" id="dr" aria-label="Shopping cart"></aside>
+<div class="fab" id="fab"></div>
+<section class="chat" id="chat" hidden aria-label="Chat with Tail Trail"></section>
+<div class="mbar" id="mbar" hidden></div>
 <div id="toast" role="status"></div>
 <script src="/js/shared.js"></script>
 <script src="/js/store.js"></script>

@@ -29,7 +29,7 @@ async function stripeCheckout({ base, order, items }) {
     payment_intent_data: { metadata: { order_no: order.order_no }, description: `Tail Trail ${order.order_no}` },
     line_items,
     success_url: `${base}/api/pay/stripe/return?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${base}/?cancelled=${encodeURIComponent(order.order_no)}#checkout`,
+    cancel_url: `${base}/checkout?cancelled=${encodeURIComponent(order.order_no)}`,
   });
   return session.url;
 }
@@ -60,7 +60,7 @@ async function paypalCheckout({ base, order }) {
       application_context: {
         brand_name: 'Tail Trail', user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING',
         return_url: `${base}/api/pay/paypal/return?order=${encodeURIComponent(order.order_no)}`,
-        cancel_url: `${base}/?cancelled=${encodeURIComponent(order.order_no)}#checkout`,
+        cancel_url: `${base}/checkout?cancelled=${encodeURIComponent(order.order_no)}`,
       },
     }),
   });

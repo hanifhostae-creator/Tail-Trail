@@ -63,6 +63,8 @@ const config = {
       password: get('SMTP_PASSWORD', 'smtpPassword'), from: get('MAIL_FROM', 'mailFrom') || get('SMTP_USER', 'smtpUser'),
     };
   },
+  get anthropicKey() { return get('ANTHROPIC_API_KEY', 'anthropicKey'); },
+  get carrierKeys() { return local.carrierKeys || {}; },
   get notifyEmail() { return get('ORDER_NOTIFY_EMAIL', 'notifyEmail'); },
   get uploadDir() { return get('UPLOAD_DIR', 'uploadDir', path.join(os.homedir(), '.tailtrail', 'uploads')); },
   get localPath() { return localPath; },

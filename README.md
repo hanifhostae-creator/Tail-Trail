@@ -36,6 +36,7 @@ The setup page closes for good once it has run. Its answers are saved in `~/.tai
 - **Stripe:** in Admin → Payments → API keys, add the secret key (`sk_test_…` to try it out, `sk_live_…` when you go live). In Stripe → Developers → Webhooks, add the endpoint `https://your-domain/api/webhooks/stripe` with the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`, then paste its signing secret (`whsec_…`). Turn on Apple Pay and Google Pay under Stripe → Settings → Payment methods.
 - **PayPal:** create an app at developer.paypal.com and paste its client ID and secret. Choose *Sandbox* while testing and *Live* after.
 - **Interac e-Transfer:** in Admin → Payments, enter the email that receives e-Transfers. When the money arrives, open the order and set its status to **Paid**. That takes the stock and emails the customer.
+- **Cash on delivery:** tick it in Admin → Payments, set an optional fee and the note customers see. Stock is reserved when the order is placed; the order is marked paid when you set it to **Delivered**, and cancelling it puts the stock back. Check that your courier collects payment on delivery first.
 
 ### Emails
 
@@ -43,7 +44,19 @@ Create a mailbox such as `orders@tailtrail.co` in hPanel → Emails, then enter 
 
 ### Shipping
 
-Rates and delivery times are set in Admin → Shipping. Buy labels in your Canada Post, Purolator or UPS business account, then paste the tracking number into the order. The customer is emailed and can follow the parcel on `/#track`.
+Rates and delivery times are set in Admin → Shipping. Tick the couriers you use (Canada Post, Purolator, UPS, FedEx, Canpar, Intelcom, DHL, USPS) and save their API keys there; keys are stored privately on the server and only shown masked. Checkout uses the rates you set; live courier rates and label printing are not connected yet. Buy labels in your courier account, then paste the tracking number into the order: the customer is emailed a tracking link and can follow the parcel on `/track`.
+
+### Chat assistant & WhatsApp
+
+The store has a chat assistant (Admin → Site settings). It answers shipping, returns, payment, tax and order questions and suggests products from your catalogue on its own. Add a Claude API key in Admin → Payments → API keys for natural-language answers to any product question. Put your WhatsApp number in Site settings to show the WhatsApp button.
+
+### SEO & analytics
+
+Every product and category has its own address (`/p/product-name`, `/c/food`) with its title, description, social image and Google product data written into the page, plus `/sitemap.xml` and `/robots.txt`. Edit each product's SEO in its **SEO** tab; Admin → SEO lists what each product is missing and holds the Google Analytics, Meta Pixel and Search Console settings. Admin → Analytics shows visitors, sales, the checkout funnel, top products, searches and chat questions without cookies or extra setup.
+
+### Inventory
+
+Admin → Inventory shows stock, low and out-of-stock items, days of stock left and value, with a history of every change. Export orders, products, customers and stock history as CSV.
 
 ## Notes
 

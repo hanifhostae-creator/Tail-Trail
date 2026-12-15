@@ -11,14 +11,16 @@ async function api(url,opt={}){
  if(!r.ok){const e=new Error(d.error||'Something went wrong');e.status=r.status;e.data=d;throw e}
  return d;
 }
-const CATS={food:'Food',treats:'Treats',toys:'Toys',beds:'Beds & furniture',walk:'Leashes & collars',litter:'Litter & hygiene',groom:'Grooming',travel:'Travel & carriers',bowls:'Bowls & feeders'};
+const CATS={food:'Food',treats:'Treats & chews',toys:'Toys',beds:'Beds & furniture',scratch:'Cat trees & scratchers',walk:'Leashes & collars',apparel:'Clothing & jackets',litter:'Litter & hygiene',groom:'Grooming',health:'Health & wellness',training:'Training',bowls:'Bowls & feeders',travel:'Travel & carriers',crates:'Crates, gates & pens'};
+let CATLIST=Object.entries(CATS).map(([k,name])=>({k,name,icon:k}));
+const setCats=list=>{if(!Array.isArray(list)||!list.length)return;CATLIST=list;for(const k of Object.keys(CATS))delete CATS[k];for(const c of list)CATS[c.k]=c.name};
 const PETS={dog:'Dogs',cat:'Cats',both:'Dogs & cats'};
 const TAX={AB:['Alberta',5,0],BC:['British Columbia',5,7],MB:['Manitoba',5,7],NB:['New Brunswick',15,0,1],NL:['Newfoundland and Labrador',15,0,1],NS:['Nova Scotia',14,0,1],NT:['Northwest Territories',5,0],NU:['Nunavut',5,0],ON:['Ontario',13,0,1],PE:['Prince Edward Island',15,0,1],QC:['Quebec',5,9.975],SK:['Saskatchewan',5,6],YT:['Yukon',5,0]};
 const US='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 const TINT=['var(--t1)','var(--t2)','var(--t3)'];
 const tint=p=>TINT[p.id%3];
 /* product picture: uploaded photo if there is one, otherwise the illustration */
-const pic=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:art(p.art,p.c);
+const pic=(p,eager)=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.alt||p.n||'')}" ${eager?'':'loading="lazy" '}decoding="async">`:art(p.art,p.c);
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 /* icons */
 const IP={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -40,8 +42,41 @@ cat:'<path d="M5 3l3.5 4.5h7L19 3v9a7 7 0 0 1-14 0z"/><circle cx="9.5" cy="12" r
 bowl:'<path d="M3 11h18l-2 7H5z"/><path d="M7 11c0-2 2-3 5-3s5 1 5 3"/>',
 arw:'<path d="M5 12h14M13 6l6 6-6 6"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+food:'<path d="M7 3h10l1 4H6z"/><path d="M6 7h12l-1 14H7z"/><circle cx="12" cy="13" r="2.2"/><path d="M9.5 17.5h5"/>',
+treats:'<path d="M7.5 9.5 14.5 16.5"/><path d="M6.2 11a2.2 2.2 0 1 1-1.8-3.2A2.2 2.2 0 1 1 8 4.4a2.2 2.2 0 0 1 3.2 1.8"/><path d="M17.8 13a2.2 2.2 0 1 1 1.8 3.2 2.2 2.2 0 1 1-3.6 3.4 2.2 2.2 0 0 1-3.2-1.8"/><path d="m8 5.5 10.5 10.5"/>',
+toys:'<circle cx="12" cy="12" r="8"/><path d="M4.6 9c4.6 2.4 10.2 2.4 14.8 0M4.6 15c4.6-2.4 10.2-2.4 14.8 0"/>',
+beds:'<path d="M3 15c0-3 4-5 9-5s9 2 9 5v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 13c1.5-1 3-1.4 5-1.4s3.5.4 5 1.4"/>',
+scratch:'<path d="M9 21V8M15 21V4"/><path d="M5 8h8M11 4h8"/><path d="M4 21h16"/><path d="M9 11h0M9 14h0M9 17h0M15 7h0M15 10h0M15 13h0M15 16h0" stroke-width="2.6"/>',
+walk:'<circle cx="6" cy="6" r="3"/><path d="M8.2 8.2c3 3 1 6 4 8s5 .5 7 3"/><path d="M17 17.5l2.5 2.5"/>',
+apparel:'<path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/>',
+litter:'<path d="M3 10h18l-2 9H5z"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="M8 14h0M12 15h0M16 14h0" stroke-width="2.6"/>',
+groom:'<path d="M4 14h11a3 3 0 0 0 0-6H4z"/><path d="M6 14v6M9 14v6M12 14v6"/><path d="M15 8V4"/>',
+health:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M12 9v7M8.5 12.5h7"/><path d="M9 5V3h6v2"/>',
+training:'<path d="M5 11a7 7 0 0 1 14 0v2a7 7 0 0 1-14 0z"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4V2"/>',
+bowls:'<path d="M3 11h18l-2 7H5z"/><path d="M7 11c0-2 2-3 5-3s5 1 5 3"/>',
+travel:'<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M8 8c0-3 8-3 8 0"/><path d="M7 12v4M10 12v4M13 12v4"/><circle cx="17" cy="14" r="1"/>',
+crates:'<rect x="3" y="5" width="18" height="15" rx="1.5"/><path d="M7 5v15M11 5v15M15 5v15M3 12.5h18"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2.2-1-1 1a4.6 4.6 0 0 1-2.7-2.7l1-1-1-2.2z"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+send:'<path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/>',
+zoom:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+chart:'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+fb:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
+tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.5 2.5 4.5 5 4.5"/>',
+yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+xx:'<path d="M4 4l16 16M20 4 4 20"/>',
+download:'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
 paw:'<circle cx="7" cy="10" r="1.8"/><circle cx="10.5" cy="6.5" r="1.8"/><circle cx="13.5" cy="6.5" r="1.8"/><circle cx="17" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.5 1.5 2.5 3 2l2-.5 2 .5c1.5.5 3-.5 3-2 0-2-2-5-5-5z"/>'};
-const ic=(n,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IP[n]}</svg>`;
+const ic=(n,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IP[n]||IP.paw}</svg>`;
 
 /* art */
 const paw=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="6" rx="9" ry="7.5"/><ellipse cx="-9.5" cy="-5" rx="3.6" ry="4.6"/><ellipse cx="-3.3" cy="-10.5" rx="3.6" ry="4.8"/><ellipse cx="3.3" cy="-10.5" rx="3.6" ry="4.8"/><ellipse cx="9.5" cy="-5" rx="3.6" ry="4.6"/></g>`;
@@ -63,6 +98,9 @@ fish:(a,b)=>`<path d="M156 100l28-26v52z" fill="${a}"/><path d="M36 100c30-42 92
 litter:(a,b)=>`<rect x="72" y="30" width="56" height="26" rx="9" fill="none" stroke="${b}" stroke-width="9"/><rect x="56" y="46" width="88" height="130" rx="12" fill="${a}"/><rect x="122" y="46" width="22" height="130" rx="8" fill="#000" opacity=".15"/><text x="96" y="74" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="12" fill="#fff">TAIL TRAIL</text><rect x="68" y="86" width="56" height="62" rx="10" fill="#fff"/><path d="M80 106l6-12 8 9h4l8-9 6 12" fill="${a}"/><ellipse cx="96" cy="118" rx="18" ry="15" fill="${a}"/><circle cx="90" cy="116" r="2" fill="#fff"/><circle cx="102" cy="116" r="2" fill="#fff"/>`,
 bottle:(a,b)=>`<rect x="92" y="26" width="16" height="24" fill="#9aa5a8"/><rect x="92" y="24" width="38" height="9" rx="3" fill="#9aa5a8"/><rect x="82" y="48" width="36" height="20" rx="4" fill="${b}"/><rect x="60" y="64" width="80" height="112" rx="22" fill="${a}"/><rect x="118" y="70" width="18" height="100" rx="9" fill="#000" opacity=".13"/><rect x="72" y="94" width="56" height="58" rx="10" fill="#fff"/><text x="100" y="112" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="9" fill="${a}">TAIL TRAIL</text>${paw(100,132,.95,b)}`,
 carrier:(a,b)=>`<path d="M68 70c0-32 64-32 64 0" stroke="${b}" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="28" y="68" width="144" height="100" rx="18" fill="${a}"/><rect x="28" y="142" width="144" height="26" rx="14" fill="#000" opacity=".16"/><rect x="46" y="84" width="66" height="64" rx="10" fill="#fff" opacity=".18"/><path d="M57 84v64M68 84v64M79 84v64M90 84v64M101 84v64M46 100h66M46 116h66M46 132h66" stroke="#fff" stroke-width="2" opacity=".55"/><rect x="126" y="92" width="34" height="8" rx="4" fill="#fff" opacity=".25"/><rect x="126" y="108" width="34" height="8" rx="4" fill="#fff" opacity=".25"/><rect x="126" y="124" width="34" height="8" rx="4" fill="#fff" opacity=".25"/>`,
+pads:(a,b)=>`<g transform="rotate(-8 100 110)"><rect x="40" y="52" width="120" height="120" rx="10" fill="#e9eef0"/><rect x="40" y="52" width="120" height="120" rx="10" fill="none" stroke="${a}" stroke-width="8"/><path d="M60 72h80v80H60z" fill="#fff"/><path d="M60 92h80M60 112h80M60 132h80M80 72v80M100 72v80M120 72v80" stroke="${a}" stroke-width="2" opacity=".35"/></g><rect x="56" y="30" width="96" height="40" rx="8" fill="${a}"/><text x="104" y="56" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="14" fill="#fff">50 PADS</text>`,
+coat:(a,b)=>`<path d="M58 54c14 10 70 10 84 0l26 26-14 22-12-8v76c-26 10-58 10-84 0V94l-12 8-14-22z" fill="${a}"/><path d="M58 54c14 10 70 10 84 0l-6 14c-20 8-52 8-72 0z" fill="${b}"/><path d="M74 156c18 6 34 6 52 0" stroke="#fff" stroke-width="5" opacity=".75"/><path d="M100 70v104" stroke="#000" stroke-width="3" opacity=".15"/><rect x="88" y="88" width="24" height="14" rx="4" fill="${b}"/>`,
+crate:(a,b)=>`<path d="M30 70l120-20 30 20v100l-120 14-30-20z" fill="none"/><rect x="30" y="64" width="128" height="106" rx="4" fill="none" stroke="${a}" stroke-width="5"/><path d="M158 64l22-14v104l-22 16" fill="none" stroke="${a}" stroke-width="5"/><path d="M30 64l22-14h128" fill="none" stroke="${a}" stroke-width="5"/>${[46,62,78,94,110,126,142].map(x=>`<path d="M${x} 64v106" stroke="${b}" stroke-width="3"/>`).join('')}<path d="M30 117h128" stroke="${b}" stroke-width="3"/><rect x="24" y="166" width="140" height="10" rx="3" fill="${a}"/>`,
 bowl:(a,b)=>`<path d="M32 92h136l-20 72H52z" fill="${a}"/><path d="M128 92h40l-20 72h-26z" fill="#000" opacity=".14"/><path d="M44 104l10 46" stroke="#fff" stroke-width="5" opacity=".4" stroke-linecap="round"/><ellipse cx="100" cy="92" rx="68" ry="16" fill="${b}"/><ellipse cx="100" cy="92" rx="56" ry="11" fill="#2a1c14" opacity=".35"/><g fill="#9b5a33"><circle cx="80" cy="90" r="5"/><circle cx="94" cy="94" r="5"/><circle cx="108" cy="89" r="5"/><circle cx="122" cy="93" r="5"/><circle cx="100" cy="86" r="4"/></g><ellipse cx="100" cy="164" rx="48" ry="6" fill="${a}"/>`
 };
 const art=(t,c)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${SH}${(ART[t]||ART.bag)(c[0],c[1])}</svg>`;

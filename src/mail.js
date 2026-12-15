@@ -51,7 +51,7 @@ async function send(to, subject, html) {
   }
 }
 
-const orderUrl = (base, o) => `${base}/?order=${encodeURIComponent(o.order_no)}&k=${o.access_key}#thanks`;
+const orderUrl = (base, o) => `${base}/thanks?order=${encodeURIComponent(o.order_no)}&k=${o.access_key}`;
 
 module.exports = {
   enabled,
