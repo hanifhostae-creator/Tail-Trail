@@ -1,6 +1,102 @@
 /* Tail Trail storefront. Products, settings and orders come from the server API.
    Pages use real addresses (/p/<slug>, /c/<category>, /shop/dogs …) so search engines can index them. */
 {
+/* Animated, shaded dog and cat for the home-page banners. */
+const DOGR=`<defs>
+<radialGradient id="dgHead" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#f2c07a"/><stop offset=".55" stop-color="#d9964c"/><stop offset="1" stop-color="#a8652a"/></radialGradient>
+<radialGradient id="dgBody" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#eab06a"/><stop offset=".6" stop-color="#cf8a42"/><stop offset="1" stop-color="#9a5a22"/></radialGradient>
+<linearGradient id="dgEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b46a2c"/><stop offset="1" stop-color="#7c4416"/></linearGradient>
+<radialGradient id="dgMuz" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1d8"/><stop offset="1" stop-color="#e9c48e"/></radialGradient>
+<radialGradient id="dgEye" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#8a4f22"/><stop offset=".7" stop-color="#3a1d0a"/><stop offset="1" stop-color="#140904"/></radialGradient>
+<radialGradient id="dgNose" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#5a4a44"/><stop offset=".6" stop-color="#1c1410"/><stop offset="1" stop-color="#000"/></radialGradient>
+<radialGradient id="dgBall" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f4ff8a"/><stop offset=".7" stop-color="#cde62e"/><stop offset="1" stop-color="#93a812"/></radialGradient>
+</defs>
+<ellipse cx="112" cy="232" rx="72" ry="8" fill="#000" opacity=".16"/>
+<ellipse class="bsh" cx="30" cy="231" rx="12" ry="3" fill="#000" opacity=".2"/>
+<g class="ball"><circle cx="30" cy="214" r="14" fill="url(#dgBall)"/><path d="M18 206c8 4 8 14 0 18M42 206c-8 4-8 14 0 18" stroke="#fff" stroke-width="2" fill="none" opacity=".85"/></g>
+<path class="tail" d="M146 194C176 188 192 160 197 126c2-12-10-14-12-3-5 28-18 48-42 56z" fill="url(#dgEar)"/>
+<g class="bod"><path d="M68 232c-8-42 4-82 44-92 40 10 52 50 44 92z" fill="url(#dgBody)"/>
+<path d="M92 150c8 20 30 20 38 0 3 32-8 58-19 62-11-4-22-30-19-62z" fill="#fbe3b6" opacity=".95"/>
+<path d="M100 170l4 10M120 170l-4 10M106 190l4 8M116 190l-4 8" stroke="#e2b77c" stroke-width="2" stroke-linecap="round"/>
+<path d="M82 172c-4 28-4 46-2 58h20c0-20 0-40-2-58z" fill="#c98540"/><path d="M140 172c4 28 4 46 2 58h-20c0-20 0-40 2-58z" fill="#c98540"/>
+<ellipse cx="90" cy="229" rx="14" ry="7" fill="#e6ac66"/><ellipse cx="132" cy="229" rx="14" ry="7" fill="#e6ac66"/>
+<path d="M86 226v5M92 226v5M128 226v5M134 226v5" stroke="#a8652a" stroke-width="1.6" stroke-linecap="round"/></g>
+<g class="head"><path class="earl" d="M74 66C52 74 44 110 54 136c6 12 20 8 24-6 5-20 9-44 6-62z" fill="url(#dgEar)"/>
+<path class="earr" d="M146 66c22 8 30 44 20 70-6 12-20 8-24-6-5-20-9-44-6-62z" fill="url(#dgEar)"/>
+<ellipse cx="110" cy="88" rx="41" ry="39" fill="url(#dgHead)"/>
+<path d="M103 50c4 20 10 20 14 0-4-3-10-3-14 0z" fill="#ffe0a8" opacity=".55"/>
+<path d="M80 76c4-4 10-6 14-4M140 76c-4-4-10-6-14-4" stroke="#8a4f1c" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".7"/>
+<g class="eyes"><circle cx="94" cy="88" r="7.5" fill="url(#dgEye)"/><circle cx="126" cy="88" r="7.5" fill="url(#dgEye)"/>
+<g class="pup"><circle cx="94" cy="88" r="3.6" fill="#050302"/><circle cx="126" cy="88" r="3.6" fill="#050302"/><circle cx="91.6" cy="85.4" r="2" fill="#fff"/><circle cx="123.6" cy="85.4" r="2" fill="#fff"/><circle cx="96.5" cy="90.5" r=".9" fill="#fff" opacity=".7"/><circle cx="128.5" cy="90.5" r=".9" fill="#fff" opacity=".7"/></g></g>
+<ellipse class="lid" cx="94" cy="88" rx="8.6" ry="8.6" fill="#cf8c44"/><ellipse class="lid" cx="126" cy="88" rx="8.6" ry="8.6" fill="#cf8c44"/>
+<ellipse cx="110" cy="113" rx="25" ry="19" fill="url(#dgMuz)"/>
+<g class="tongue"><path d="M102 121c0 16 16 16 16 0z" fill="#ef6f7d"/><path d="M110 122v9" stroke="#c94a5a" stroke-width="1.4"/></g>
+<path d="M110 111v8M97 118c6 6 13 4 13 1 0 3 7 5 13-1" stroke="#3a2416" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M99 102c0-8 22-8 22 0 0 7-8 10-11 10s-11-3-11-10z" fill="url(#dgNose)"/><ellipse cx="105" cy="99" rx="4" ry="2" fill="#fff" opacity=".45"/>
+<g fill="#7a4a24" opacity=".55"><circle cx="96" cy="115" r=".9"/><circle cx="99" cy="119" r=".9"/><circle cx="124" cy="115" r=".9"/><circle cx="121" cy="119" r=".9"/></g></g>
+<path d="M79 134c15 14 47 14 62 0l2 8c-16 15-50 15-66 0z" fill="#e0392f"/><path d="M80 136c15 12 45 12 60 0" stroke="#ff7b6e" stroke-width="1.2" fill="none" opacity=".7"/>
+<g class="tag"><path d="M110 146v4" stroke="#b88a1a" stroke-width="2"/><circle cx="110" cy="156" r="7" fill="#ffcf3f"/><circle cx="108" cy="154" r="2.2" fill="#fff" opacity=".6"/><path d="M107 158h6" stroke="#b88a1a" stroke-width="1.2"/></g>`;
+
+const CATR=`<defs>
+<radialGradient id="ctHead" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#b9c4c8"/><stop offset=".6" stop-color="#8a979c"/><stop offset="1" stop-color="#5f6b70"/></radialGradient>
+<radialGradient id="ctBody" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#a8b3b7"/><stop offset=".6" stop-color="#7e8b90"/><stop offset="1" stop-color="#525d62"/></radialGradient>
+<radialGradient id="ctEye" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e9f57a"/><stop offset=".55" stop-color="#9fcf3a"/><stop offset="1" stop-color="#4e7d1c"/></radialGradient>
+<linearGradient id="ctFea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a9a"/><stop offset=".5" stop-color="#ffc845"/><stop offset="1" stop-color="#4ec3d8"/></linearGradient>
+</defs>
+<ellipse cx="110" cy="232" rx="70" ry="8" fill="#000" opacity=".16"/>
+<g class="toy"><path d="M182 -20v106" stroke="#6b5a4a" stroke-width="1.6"/><path d="M182 86c-10 8-12 26-4 36 8-6 12-22 4-36z" fill="url(#ctFea)"/><path d="M182 86c10 8 10 24 2 34" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7"/><circle cx="182" cy="86" r="3" fill="#ff4d6d"/></g>
+<g class="tail"><path d="M146 218c42-2 60-30 52-62-3-12-14-11-12 1 6 26-6 44-42 46z" fill="url(#ctBody)"/>
+<path d="M186 172l10-3M189 186l9 2M180 200l7 5" stroke="#4d585d" stroke-width="3" stroke-linecap="round"/></g>
+<g class="bod"><path d="M72 232c-8-38 6-74 38-84 32 10 46 46 38 84z" fill="url(#ctBody)"/>
+<path d="M96 160c8 18 20 18 28 0 4 30-4 54-14 58-10-4-18-28-14-58z" fill="#eef2f3"/>
+<path d="M80 176c6 2 10 6 12 12M80 196c6 2 10 6 12 10M140 196c-6 2-10 6-12 12" stroke="#4d585d" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
+<path d="M88 182c-2 26-2 38 0 50h16c0-18 0-34-2-50z" fill="#7e8b90"/><ellipse cx="96" cy="230" rx="11" ry="6" fill="#eef2f3"/>
+<ellipse cx="128" cy="230" rx="11" ry="6" fill="#eef2f3"/></g>
+<ellipse cx="110" cy="146" rx="30" ry="18" fill="url(#ctBody)"/><g class="bat"><path d="M122 186c10-18 22-34 30-50" stroke="#7e8b90" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M126 176l8-6M132 166l8-6" stroke="#4d585d" stroke-width="2.6" stroke-linecap="round"/><circle cx="153" cy="134" r="9.5" fill="#eef2f3"/><g fill="#f2a5b0"><circle cx="153" cy="136" r="3"/><circle cx="148" cy="130" r="1.6"/><circle cx="153" cy="128" r="1.6"/><circle cx="158" cy="130" r="1.6"/></g></g>
+<g transform="translate(0 14)"><g class="head"><g class="earl"><path d="M74 76l4-48 28 28z" fill="#7e8b90"/><path d="M80 64l2-26 18 18z" fill="#f2a5b0"/></g>
+<g class="earr"><path d="M146 76l-4-48-28 28z" fill="#7e8b90"/><path d="M140 64l-2-26-18 18z" fill="#f2a5b0"/></g>
+<ellipse cx="110" cy="90" rx="39" ry="35" fill="url(#ctHead)"/><ellipse cx="110" cy="104" rx="35" ry="22" fill="url(#ctHead)"/>
+<path d="M100 58l3 14M110 56v16M120 58l-3 14M74 92l10 2M74 100h10M146 92l-10 2M146 100h-10" stroke="#4d585d" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="110" cy="110" rx="18" ry="12" fill="#f2f4f5"/>
+<g class="eyes"><path d="M84 90c4-8 18-8 22 0-4 8-18 8-22 0z" fill="url(#ctEye)"/><path d="M114 90c4-8 18-8 22 0-4 8-18 8-22 0z" fill="url(#ctEye)"/>
+<g class="pup"><ellipse class="slit" cx="95" cy="90" rx="2.2" ry="6.4" fill="#0a0d06"/><ellipse class="slit" cx="125" cy="90" rx="2.2" ry="6.4" fill="#0a0d06"/><circle cx="92.6" cy="87.4" r="1.6" fill="#fff"/><circle cx="122.6" cy="87.4" r="1.6" fill="#fff"/></g>
+<path d="M84 90c4-8 18-8 22 0M114 90c4-8 18-8 22 0" stroke="#2b3336" stroke-width="1.4" fill="none"/></g>
+<ellipse class="lid" cx="95" cy="88" rx="12" ry="7" fill="#8f9ca1"/><ellipse class="lid" cx="125" cy="88" rx="12" ry="7" fill="#8f9ca1"/>
+<path d="M105 102h10l-5 6z" fill="#e88a9a"/><path d="M110 108v4M104 114c3 2 6 0 6-2 0 2 3 4 6 2" stroke="#4d585d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<g class="whisk" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"><path d="M96 108l-30-6M96 112l-30 2M96 116l-28 8M124 108l30-6M124 112l30 2M124 116l28 8"/></g></g></g>`;
+
+/* Paw-trail and click effects (desktop with a mouse; off for reduced motion) */
+const PAWSVG='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.8" cy="9.6" r="2.3"/><circle cx="9.6" cy="5.6" r="2.3"/><circle cx="14.4" cy="5.6" r="2.3"/><circle cx="18.2" cy="9.6" r="2.3"/></svg>';
+function petFx(){
+ if(RM||!matchMedia('(pointer:fine)').matches)return;
+ const layer=document.createElement('div');layer.className='fxl';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+ let lx=0,ly=0,side=1,last=0;
+ const spawn=(cls,x,y,html,style)=>{const e=document.createElement('i');e.className=cls;e.innerHTML=html;e.style.cssText=`left:${x}px;top:${y}px;${style||''}`;layer.appendChild(e);e.addEventListener('animationend',()=>e.remove(),{once:true});if(layer.childElementCount>60)layer.firstChild.remove()};
+ addEventListener('pointermove',e=>{
+  const dx=e.clientX-lx,dy=e.clientY-ly,d=Math.hypot(dx,dy),now=performance.now();
+  if(d<46||now-last<55)return;
+  const a=Math.atan2(dy,dx),nx=-Math.sin(a)*7*side,ny=Math.cos(a)*7*side;side=-side;lx=e.clientX;ly=e.clientY;last=now;
+  if(e.target.closest('input,textarea,select,.chat,.dr'))return;
+  spawn('fxp',e.clientX+nx,e.clientY+ny,PAWSVG,`--r:${a*180/Math.PI+90}deg`);
+ },{passive:true});
+ addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.target.closest('input,textarea,select'))return;
+  spawn('fxr',e.clientX,e.clientY,'');
+  const ico=[PAWSVG,ic('heart'),PAWSVG,ic('star'),PAWSVG,ic('heart'),PAWSVG,ic('treats')];
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2+Math.random()*.5,r=36+Math.random()*26;
+   spawn('fxb c'+(i%3),e.clientX,e.clientY,ico[i],`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--s:${.7+Math.random()*.5};--r:${Math.random()*80-40}deg`)}
+ });
+ // banner pets look at the pointer
+ addEventListener('pointermove',e=>{for(const svg of document.querySelectorAll('.pbn svg.pz')){const b=svg.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.36,dx=e.clientX-cx,dy=e.clientY-cy,m=Math.hypot(dx,dy)||1,k=Math.min(1,m/300);
+  svg.querySelector('.pup').style.transform=`translate(${(dx/m*2.4*k).toFixed(2)}px,${(dy/m*2*k).toFixed(2)}px)`}},{passive:true});
+}
+/* Floating dog/cat particles in the footer */
+function footerFx(){
+ const f=$('footer.ft');if(!f||f.querySelector('.fpart'))return;
+ const icons=['paw','dog','cat','heart','treats','paw','cat','dog','star','paw','heart','dog','cat','paw','treats','star'];
+ f.insertAdjacentHTML('afterbegin',`<div class="fpart" aria-hidden="true">${icons.map((k,i)=>`<i style="--x:${(i*6.3+Math.random()*4)%100}%;--d:${14+Math.random()*12}s;--dl:${-Math.random()*20}s;--s:${.7+Math.random()*1.1};--o:${.06+Math.random()*.12}">${k==='paw'?PAWSVG:ic(k)}</i>`).join('')}</div>`);
+}
+
 const app=$('#app');
 let products=[],SHIP={freeCA:79,freeUS:149,methods:[]},STORE={},PAY={},INV={lowDefault:10,showLowBadge:true},CHAT={},SEO={};
 let cart=load('tt_cart',[]),wish=load('tt_wish',[]),recent=load('tt_recent',[]);
@@ -43,6 +139,7 @@ function card(p){
  <button class="heart${on?' on':''}" data-a="wish" data-id="${p.id}" aria-label="Save to wishlist" aria-pressed="${on}">${ic('heart')}</button>
  <div class="bd"><span class="ct">${esc(PETS[p.pet])} · ${esc(CATS[p.cat]||'')}</span><h3><a href="${purl(p)}">${esc(p.n)}</a></h3>
  <div class="price">${p.sz?'<span class="from">From</span>':''}<b>${money(fromP(p))}</b>${off>0?`<s>${money(p.was)}</s>`:''}</div>
+ <span class="fship">${ic('truck')}<span>${SHIP.freeCA>0&&fromP(p)<SHIP.freeCA?`Free shipping over $${SHIP.freeCA}`:'Free shipping'}</span></span>
  ${stockNote(p)}
  <div class="cbtns"><button class="btn s" data-a="add" data-id="${p.id}" ${p.stock<=0?'disabled':''}>${ic('cart')}<span>Add to cart</span></button><button class="btn p" data-a="buy" data-id="${p.id}" ${p.stock<=0?'disabled':''}>${ic('bolt')}<span>Buy now</span></button></div></div></article>`;
 }
@@ -64,8 +161,8 @@ function home(){
  <nav class="side" aria-label="Shop by category"><h3>${ic('grid')} Shop by category</h3><div class="sl">${cats.map(c=>`<a href="/c/${esc(c.k)}"><span class="ich">${ic(c.icon)}</span><span class="cn">${esc(c.name)}</span><span class="cc">${cnt(c.k)}</span>${ic('r','ico chev')}</a>`).join('')}</div><a class="all" href="/shop">View all products ${ic('arw')}</a></nav>
  <div class="slider" id="sl"><div class="slides" id="sls">${slides.map(([c,k,h,p,href,b,bc,svg],i)=>`<div class="slide ${c}${i?'':' cur'}"><div class="sx"><span class="k">${k}</span><h2 class="sh1">${h}</h2><p>${p}</p><a class="btn ${bc}" href="${href}">${b} ${ic('arw')}</a></div><div class="sa">${svg}</div></div>`).join('')}</div>
  <button class="sbtn l" data-a="sp" aria-label="Previous slide">${ic('l')}</button><button class="sbtn r" data-a="sn" aria-label="Next slide">${ic('r')}</button><div class="dots" id="dots">${slides.map((_,i)=>`<button data-a="sd" data-i="${i}" aria-label="Slide ${i+1}"${i?'':' class="on"'}><i></i></button>`).join('')}</div></div>
- <div class="pbn"><a class="d" href="/shop/dogs"><span class="bk">For dogs</span><h3>Shop for dogs</h3><p>${L.filter(p=>p.pet!=='cat').length} products: food, chews, beds, leashes</p><span class="go">Shop dogs ${ic('arw')}</span><svg viewBox="70 76 160 230" aria-hidden="true">${DOG}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a>
- <a class="c" href="/shop/cats"><span class="bk">For cats</span><h3>Shop for cats</h3><p>${L.filter(p=>p.pet!=='dog').length} products: food, toys, trees, litter</p><span class="go">Shop cats ${ic('arw')}</span><svg viewBox="205 82 140 222" aria-hidden="true">${CAT}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a></div>
+ <div class="pbn"><a class="d" href="/shop/dogs"><span class="bk">For dogs</span><h3>Shop for dogs</h3><p>${L.filter(p=>p.pet!=='cat').length} products: food, chews, beds, leashes</p><span class="go">Shop dogs ${ic('arw')}</span><svg class="pz pdog" viewBox="0 0 220 240" aria-hidden="true">${DOGR}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a>
+ <a class="c" href="/shop/cats"><span class="bk">For cats</span><h3>Shop for cats</h3><p>${L.filter(p=>p.pet!=='dog').length} products: food, toys, trees, litter</p><span class="go">Shop cats ${ic('arw')}</span><svg class="pz pcat" viewBox="0 0 220 240" aria-hidden="true">${CATR}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a></div>
  </section></div>
  ${L.length?`<section class="trend"><div class="w sh"><div><span class="eyebrow">${ic('bolt')} Hot right now</span><h2>Trending this week</h2></div><a class="more" href="/shop">View all products ${ic('arw')}</a></div>
  <div class="mq" aria-label="Trending products, row one"><div class="trk">${[...r1,...r1].map(mini).join('')}</div></div>
@@ -433,7 +530,7 @@ function staticBits(){
  const S=STORE;
  $('#trust').innerHTML=[['truck',`Free shipping over $${SHIP.freeCA}`,'Across Canada, fully tracked'],['ret','30-day easy returns','On unopened items'],['shield','Secure checkout',payWords()],['leaf','Canadian brand','Ships to Canada & the US']].map(([i,a,b])=>`<div><span class="tic">${ic(i)}</span><p><b>${a}</b><span>${b}</span></p></div>`).join('');
  document.querySelectorAll('footer [data-i],#nav [data-i]').forEach(a=>{if(!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin',ic(a.dataset.i))});
- $('#pays').innerHTML=[['VISA','color:#1a1f71;font-style:italic;font-size:15px'],['<svg width="30" height="18" viewBox="0 0 30 18" aria-label="Mastercard"><circle cx="10" cy="9" r="8" fill="#eb001b"/><circle cx="20" cy="9" r="8" fill="#f79e1b" opacity=".9"/></svg>',''],['AMEX','background:#2e77bc;color:#fff'],['<span style="color:#003087">Pay</span><span style="color:#009cde">Pal</span>','display:flex;font-style:italic'],['Apple Pay','background:#000;color:#fff'],['G Pay','color:#3c4043'],['Interac','background:#fdb913;color:#000'],...(PAY.cod?[['Cash on delivery','font-size:12px']]:[])].map(([t,c])=>`<span style="${c}">${t}</span>`).join('');
+ $('#pays').innerHTML=[['VISA','color:#1a1f71;font-style:italic;font-size:15px'],['<svg width="30" height="18" viewBox="0 0 30 18" aria-label="Mastercard"><circle cx="10" cy="9" r="8" fill="#eb001b"/><circle cx="20" cy="9" r="8" fill="#f79e1b" opacity=".9"/></svg>',''],['AMEX','background:#2e77bc;color:#fff'],['<span style="color:#003087">Pay</span><span style="color:#009cde">Pal</span>','display:flex;font-style:italic'],['Apple Pay','background:#000;color:#fff'],['G Pay','color:#3c4043'],['Interac','background:#fdb913;color:#000'],...(PAY.cod?[['Cash on delivery','font-size:12px;color:#13232a']]:[])].map(([t,c])=>`<span style="${c}">${t}</span>`).join('');
  $('#lg').innerHTML=logo;$('#lg2').innerHTML=logo;$('#qbtn').innerHTML=ic('search');
  if(!$('#trk svg'))$('#trk').insertAdjacentHTML('afterbegin',ic('truck'));if(!$('#wl svg'))$('#wl').insertAdjacentHTML('afterbegin',ic('heart'));if(!$('#cb svg'))$('#cb').insertAdjacentHTML('afterbegin',ic('cart'));
  if(S.tagline)$('#ftag').textContent=S.tagline;
@@ -443,7 +540,7 @@ function staticBits(){
  const row=(i,l,v,href)=>v?`<a ${href?`href="${esc(href)}"`:''} class="crow"><span class="ich">${ic(i)}</span><span><small>${l}</small>${esc(v)}</span></a>`:'';
  $('#fcontact').innerHTML=row('mail','Info',S.infoEmail||S.email,'mailto:'+(S.infoEmail||S.email))+row('tag','Sales',S.salesEmail,'mailto:'+S.salesEmail)+row('chat','Support',S.supportEmail,'mailto:'+S.supportEmail)+row('phone','Phone',S.phone,'tel:'+String(S.phone||'').replace(/[^\d+]/g,''))+row('wa','WhatsApp',S.whatsapp?'Message us':'',S.whatsapp?'https://wa.me/'+S.whatsapp.replace(/\D/g,''):'')+row('clock','Hours',S.hours);
  const navLinks=$('#nav');navLinks.querySelectorAll('a[href^="/c/"]').forEach(a=>{if(!products.some(p=>p.cat===a.getAttribute('href').slice(3)))a.remove()});
- fab();
+ fab();footerFx();
 }
 function tags(){
  if(SEO.gaId){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(SEO.gaId);document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',SEO.gaId)}
@@ -477,7 +574,7 @@ async function loadOrder(){
   const q=new URLSearchParams(location.search);
   if(location.pathname==='/search')st.q=q.get('q')||'';
   if(location.pathname==='/checkout'&&q.get('cancelled')){st.co.err='Payment was cancelled. Your cart is still here, so you can try again or choose another payment method.';history.replaceState(null,'','/checkout')}
-  staticBits();tags();
+  staticBits();tags();petFx();
   if(location.pathname==='/thanks')loadOrder();
   go();track('view');
  }catch(e){app.innerHTML=`<div class="w band">${empty('The store is taking a short break','We couldn’t load products just now. Please refresh in a minute.','/','Refresh')}</div>`}
