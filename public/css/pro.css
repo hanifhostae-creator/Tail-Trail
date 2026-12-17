@@ -805,3 +805,16 @@ footer.ft{overflow:hidden;isolation:isolate}
 .fscene .ftalk{animation:ftalk6 18s ease-in-out infinite}
 @keyframes ftalk6{0%,28%,65%,100%{opacity:1;transform:translateY(-50%)}32%,61%{opacity:0;transform:translateY(-62%)}}
 @media(prefers-reduced-motion:reduce){.fscene .ftalk{animation:none}}
+
+/* hero banners: the pet walks in once, then keeps doing its moves where it sits */
+.pbn a.c svg.act{--dl:1.2s}
+.pz.act .actor{animation:hin6 4s ease-in-out var(--dl,0s) 1 both}
+.pdog.act .head,.pcat.act .head{animation:nod6 10s ease-in-out calc(var(--dl,0s) + 3.6s) infinite}
+.pz.act .hap{animation:hap6 10s calc(var(--dl,0s) + 3.6s) infinite}
+.pdog.act .legr{animation:wave6 10s ease-in-out calc(var(--dl,0s) + 3.6s) infinite}
+.pcat.act .bat{animation:cwave6 10s ease-in-out calc(var(--dl,0s) + 3.6s) infinite}
+@keyframes nod6{0%,15.2%,24.2%,60.6%,87.9%,100%{transform:rotate(0) translateY(0)}3%,9.1%{transform:rotate(0) translateY(5%)}6.1%,12.1%{transform:rotate(0) translateY(-1%)}19.7%{transform:rotate(-7deg)}36.4%,54.5%{transform:rotate(6deg)}75.8%{transform:rotate(-4deg)}}
+@keyframes hap6{0%,1%{opacity:0}3%,56%{opacity:1}59%,68%{opacity:0}71%,97%{opacity:1}100%{opacity:0}}
+@keyframes wave6{0%,27.3%,60.6%,100%{transform:rotate(0)}33.3%{transform:rotate(-150deg)}37.9%,47%{transform:rotate(-122deg)}42.4%,51.5%{transform:rotate(-152deg)}56.1%{transform:rotate(-140deg)}}
+@keyframes cwave6{0%,27.3%,60.6%,100%{transform:rotate(16deg)}33.3%,42.4%,51.5%{transform:rotate(-16deg)}37.9%,47%,56.1%{transform:rotate(14deg)}}
+@keyframes hin6{0%{transform:translate(-30%,-18%) scale(0.5,0.5) translateY(0%) rotate(0deg);opacity:0}6.29%{transform:translate(-29.62%,-17.77%) scale(0.506,0.506) translateY(-2.1%) rotate(1.05deg);opacity:0.51}12.57%{transform:translate(-28.51%,-17.11%) scale(0.525,0.525) translateY(0%) rotate(0deg);opacity:1}18.86%{transform:translate(-26.73%,-16.04%) scale(0.555,0.555) translateY(-4.31%) rotate(-2.16deg);opacity:1}25.14%{transform:translate(-24.35%,-14.61%) scale(0.594,0.594) translateY(0%) rotate(0deg);opacity:1}31.43%{transform:translate(-21.51%,-12.9%) scale(0.642,0.642) translateY(-5.58%) rotate(2.79deg);opacity:1}37.71%{transform:translate(-18.34%,-11%) scale(0.694,0.694) translateY(0%) rotate(0deg);opacity:1}44%{transform:translate(-15%,-9%) scale(0.75,0.75) translateY(-6%) rotate(-3deg);opacity:1}50.29%{transform:translate(-11.66%,-7%) scale(0.806,0.806) translateY(0%) rotate(0deg);opacity:1}56.57%{transform:translate(-8.49%,-5.1%) scale(0.858,0.858) translateY(-5.58%) rotate(2.79deg);opacity:1}62.86%{transform:translate(-5.65%,-3.39%) scale(0.906,0.906) translateY(0%) rotate(0deg);opacity:1}69.14%{transform:translate(-3.27%,-1.96%) scale(0.945,0.945) translateY(-4.31%) rotate(-2.16deg);opacity:1}75.43%{transform:translate(-1.49%,-0.89%) scale(0.975,0.975) translateY(0%) rotate(0deg);opacity:1}81.71%{transform:translate(-0.38%,-0.23%) scale(0.994,0.994) translateY(-2.1%) rotate(1.05deg);opacity:1}88%{transform:translate(0%,0%) scale(1,1) translateY(0%) rotate(0deg);opacity:1}94%{transform:translate(0%,0%) scale(1.035,0.945) translateY(0%) rotate(0deg);opacity:1}100%{transform:translate(0%,0%) scale(1,1) translateY(0%) rotate(0deg);opacity:1}}
