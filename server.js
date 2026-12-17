@@ -62,9 +62,13 @@ app.get('/admin', (req, res, next) => (req.originalUrl.split('?')[0] === '/admin
 const seo = require('./src/seo');
 app.get('/sitemap.xml', seo.sitemap);
 app.get('/robots.txt', seo.robots);
-for (const dir of ['admin', 'setup']) app.get(`/${dir}/`, (req, res) => res.sendFile(path.join(__dirname, 'public', dir, 'index.html')));
+for (const dir of ['admin', 'setup']) app.get(`/${dir}/`, (req, res) => require('./src/assets').sendPage(dir, res));
 app.get(['/', '/index.html'], seo.page);
-app.use(express.static(path.join(__dirname, 'public'), { index: false, maxAge: config.production ? '1h' : 0 }));
+// Versioned links (?v=hash) can be cached for a long time; anything else is revalidated with its ETag.
+app.use(express.static(path.join(__dirname, 'public'), { index: false, setHeaders: (res, file, stat) => {
+  const v = res.req && res.req.query && res.req.query.v;
+  res.set('Cache-Control', v && config.production ? 'public, max-age=31536000, immutable' : 'no-cache');
+} }));
 app.get('/healthz', async (req, res) => {
   if (state.mode !== 'ready') return res.status(503).json({ ok: false, mode: state.mode });
   await pool.query('SELECT 1'); res.json({ ok: true });
