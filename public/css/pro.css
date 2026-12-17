@@ -513,3 +513,269 @@ footer.ft{overflow:hidden;isolation:isolate}
 
 @media(prefers-reduced-motion:reduce){.pz *,.fhearts i,.ftalk svg,.addpop *{animation:none!important}.pz .lid{transform:scaleY(0)}.fhearts{display:none}.addpop{transition:opacity .2s}}
 .pbn a.d svg.pz{right:8px}
+
+/* ===== v4: animated logo, walking hero pets, footer chase, pet chat, compact product page and checkout ===== */
+.pz .hap{opacity:0}
+.apet .hap,.party .hap{opacity:1}
+
+/* hero banners: walk in from the back, sit, happy face, nod, wave a paw, walk off; 16s loop */
+.pbn a.c svg.act{--dl:-8s}
+.pz.act .actor{transform-origin:50% 100%;animation:comein 16s cubic-bezier(.45,.05,.4,1) var(--dl,0s) infinite}
+.pz.act .bob{transform-origin:50% 100%;animation:trot 16s linear var(--dl,0s) infinite}
+.pz.act .toy{display:none}
+.pdog.act .head,.pcat.act .head{animation:nod 16s ease-in-out var(--dl,0s) infinite}
+.pz.act .hap{animation:hapc 16s var(--dl,0s) infinite}
+.pdog.act .legr{transform-origin:60% 3%;animation:wave 16s ease-in-out var(--dl,0s) infinite}
+.pcat.act .bat{animation:catwave 16s ease-in-out var(--dl,0s) infinite}
+@keyframes comein{
+ 0%{transform:translate(-34%,-22%) scale(.3);opacity:0}
+ 3%{opacity:1}
+ 16%{transform:translate(0,0) scale(1);opacity:1}
+ 17.5%{transform:translate(0,0) scale(1.05,.94)}
+ 19.5%,86%{transform:translate(0,0) scale(1);opacity:1}
+ 88.5%{transform:translate(0,0) scale(-1,1)}
+ 98%{transform:translate(-34%,-22%) scale(-.3,.3);opacity:0}
+ 100%{transform:translate(-34%,-22%) scale(.3);opacity:0}}
+@keyframes trot{
+ 0%,2%,4%,6%,8%,10%,12%,14%,16%,88%,90%,92%,94%,96%,98%,100%{transform:translateY(0) rotate(0)}
+ 1%,5%,9%,13%,89%,93%,97%{transform:translateY(-9%) rotate(-3deg)}
+ 3%,7%,11%,15%,91%,95%{transform:translateY(-9%) rotate(3deg)}}
+@keyframes nod{
+ 0%,20%,30%,36%,60%,78%,100%{transform:rotate(0) translateY(0)}
+ 22%,26%{transform:rotate(0) translateY(5%)}
+ 24%,28%{transform:rotate(0) translateY(-1%)}
+ 33%{transform:rotate(-7deg)}
+ 44%,56%{transform:rotate(6deg)}
+ 70%{transform:rotate(-4deg)}}
+@keyframes hapc{0%,19%{opacity:0}21%,57%{opacity:1}59%,65%{opacity:0}67%,84%{opacity:1}86%,100%{opacity:0}}
+@keyframes wave{0%,38%,60%,100%{transform:rotate(0)}42%{transform:rotate(-150deg)}45%,51%{transform:rotate(-122deg)}48%,54%{transform:rotate(-152deg)}57%{transform:rotate(-140deg)}}
+@keyframes catwave{0%,38%,60%,100%{transform:rotate(16deg)}42%,48%,54%{transform:rotate(-16deg)}45%,51%,57%{transform:rotate(14deg)}}
+
+/* logo: a dog and a cat run in, zoom up, play and run off; 9s loop */
+.logo svg.lgo{width:46px;height:46px;flex:none;overflow:hidden;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(239,75,63,.35))}
+.lgo .lgd,.lgo .lgc{transform-origin:50% 100%}
+.lgo .lgd{animation:lgdog 9s cubic-bezier(.4,0,.3,1) infinite}
+.lgo .lgc{animation:lgcat 9s cubic-bezier(.4,0,.3,1) infinite}
+.lgo .lgp{opacity:0;animation:lgpaw 9s infinite}
+.lgo .lgs{animation:lgsh 9s infinite}
+.lgo .hap{animation:lghap 9s infinite}
+.lgo .lgh,.lgo .lgh2{opacity:0;transform-origin:50% 100%;animation:lgheart 9s infinite}
+.lgo .lgh2{animation-delay:1.5s}
+@keyframes lgdog{
+ 0%{transform:translate(26px,-16px) scale(.2);opacity:0}
+ 4%{opacity:1}
+ 6%{transform:translate(20px,-8px) scale(.36)}
+ 8%{transform:translate(15px,-15px) scale(.5)}
+ 10%{transform:translate(10px,-4px) scale(.66)}
+ 12%{transform:translate(5px,-9px) scale(.82)}
+ 14.5%{transform:translate(0,0) scale(1.1)}
+ 17%,24%,32%,40%{transform:translate(0,0) scale(1) rotate(0)}
+ 28%,36%{transform:translate(6px,1px) rotate(14deg)}
+ 46%,54%{transform:translate(0,-9px)}
+ 50%{transform:translate(0,0) scale(1.04,.95)}
+ 58%,76%{transform:translate(0,0) rotate(0)}
+ 64%{transform:rotate(-8deg)}70%{transform:rotate(6deg)}
+ 84%{transform:translate(0,0) scale(1);opacity:1}
+ 89%{transform:translate(14px,-12px) scale(.5)}
+ 93%,100%{transform:translate(26px,-16px) scale(.2);opacity:0}}
+@keyframes lgcat{
+ 0%,3%{transform:translate(-26px,-16px) scale(.2);opacity:0}
+ 7%{opacity:1}
+ 8%{transform:translate(-20px,-8px) scale(.36)}
+ 10%{transform:translate(-15px,-15px) scale(.5)}
+ 12%{transform:translate(-10px,-4px) scale(.66)}
+ 14%{transform:translate(-5px,-9px) scale(.82)}
+ 16.5%{transform:translate(0,0) scale(1.1)}
+ 19%,24%,32%,40%{transform:translate(0,0) scale(1) rotate(0)}
+ 28%,36%{transform:translate(-6px,1px) rotate(-14deg)}
+ 50%,58%{transform:translate(0,-9px)}
+ 54%{transform:translate(0,0) scale(1.04,.95)}
+ 62%,76%{transform:translate(0,0) rotate(0)}
+ 66%{transform:rotate(8deg)}72%{transform:rotate(-6deg)}
+ 85%{transform:translate(0,0) scale(1);opacity:1}
+ 90%{transform:translate(-14px,-12px) scale(.5)}
+ 94%,100%{transform:translate(-26px,-16px) scale(.2);opacity:0}}
+@keyframes lgpaw{0%{opacity:.95}3%,94%{opacity:0}98%,100%{opacity:.95}}
+@keyframes lgsh{0%,5%{opacity:0}17%,84%{opacity:.16}92%,100%{opacity:0}}
+@keyframes lghap{0%,18%{opacity:0}21%,82%{opacity:1}86%,100%{opacity:0}}
+@keyframes lgheart{0%,26%{opacity:0;transform:translateY(6px) scale(.3)}30%{opacity:1;transform:translateY(0) scale(1.15)}34%{transform:scale(1)}44%{opacity:1;transform:translateY(-4px) scale(1)}50%,100%{opacity:0;transform:translateY(-10px) scale(.8)}}
+
+/* footer: the dog and the cat swap places on a loop, celebrate, then run back; 18s loop */
+.fscene{--pw:150px}
+.fsw{display:block;--pad:max(16px,2.2vw)}
+.fscene svg.pz{position:absolute;bottom:0;width:var(--pw)}
+.fscene svg.fdog{left:var(--pad);z-index:2;animation:fdrun 18s ease-in-out infinite}
+.fscene .fcat{left:calc(100% - var(--pw) - var(--pad));z-index:1;transform:scaleX(-1);animation:fcrun 18s ease-in-out infinite}
+.fscene .hap{animation:fhap 18s infinite}
+.ftalk{position:absolute;left:calc(var(--pw) + var(--pad));right:calc(var(--pw) + var(--pad));top:50%;transform:translateY(-50%)}
+@keyframes fdrun{
+ 0%,28%{left:var(--pad);transform:none}
+ 30%{transform:translateY(-6px) rotate(-4deg)}
+ 31.5%,34.5%,37.5%,40.5%{transform:translateY(-18px) rotate(4deg)}
+ 33%,36%,39%{transform:translateY(0) rotate(-3deg)}
+ 42%{left:calc(100% - var(--pw) - var(--pad));transform:translateY(0) scale(1.06,.92)}
+ 44%,50%,56%{transform:none}
+ 47%{transform:translateY(-16px)}
+ 53%{transform:translateY(-9px)}
+ 78%{left:calc(100% - var(--pw) - var(--pad));transform:none}
+ 80%{transform:translateY(-6px) rotate(4deg)}
+ 81.5%,84.5%,87.5%{transform:translateY(-18px) rotate(-4deg)}
+ 83%,86%,89%{transform:translateY(0) rotate(3deg)}
+ 90%{left:var(--pad);transform:scale(1.06,.92)}
+ 92%,98%,100%{left:var(--pad);transform:none}
+ 95%{transform:translateY(-14px)}}
+@keyframes fcrun{
+ 0%,28%{left:calc(100% - var(--pw) - var(--pad));transform:scaleX(-1)}
+ 30%{transform:scale(-.92,.92) translateY(-6px)}
+ 31.5%,34.5%,37.5%{transform:scale(-.92,.92) translateY(-18px) rotate(-4deg)}
+ 33%,36%,39%{transform:scale(-.92,.92) translateY(0)}
+ 40.5%{transform:scale(-.96,.96) translateY(-14px)}
+ 42%{left:var(--pad);transform:scale(1.05,.92)}
+ 44%,50%,56%{transform:none}
+ 47%{transform:translateY(-14px)}
+ 53%{transform:translateY(-10px)}
+ 78%{left:var(--pad);transform:none}
+ 80%{transform:scale(.92) translateY(-6px)}
+ 81.5%,84.5%,87.5%{transform:scale(.92) translateY(-18px) rotate(4deg)}
+ 83%,86%,89%{transform:scale(.92) translateY(0)}
+ 90%{left:calc(100% - var(--pw) - var(--pad));transform:scale(-1.05,.92)}
+ 92%,98%,100%{left:calc(100% - var(--pw) - var(--pad));transform:scaleX(-1)}
+ 95%{transform:scaleX(-1) translateY(-12px)}}
+@keyframes fhap{0%,42%{opacity:0}44%,58%{opacity:1}60%,90%{opacity:0}92%,99%{opacity:1}100%{opacity:0}}
+@media(max-width:640px){.fscene{--pw:96px}.ftalk b{font-size:16px}.ftalk span{gap:4px;font-size:11px}}
+
+/* chat: pet button, pet avatars, running loader */
+.fb.ch{padding:0 18px 0 5px;gap:10px}
+.fpet{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle at 50% 40%,#fff4d6,#ffd98a);box-shadow:inset 0 -3px 8px rgba(0,0,0,.12)}
+.fpet svg{width:100%;height:100%;display:block}
+.fb.ch .fl{font-size:15px;white-space:nowrap}
+.fbub{position:absolute;right:calc(100% + 12px);bottom:10px;background:#fff;color:#13232a;font-style:normal;font-weight:800;font-size:13px;padding:8px 12px;border-radius:14px 14px 4px 14px;box-shadow:var(--sh2);white-space:nowrap;opacity:0;transform-origin:100% 50%;animation:fbub 10s 2s infinite;pointer-events:none}
+@keyframes fbub{0%,4%{opacity:0;transform:translateY(6px) scale(.9)}8%,40%{opacity:1;transform:none}46%,100%{opacity:0;transform:translateY(6px) scale(.9)}}
+.ph.wink .hap{animation:wink 5s infinite}
+.ph.nod .head{animation:hnod 3.2s ease-in-out infinite}
+.ph.nod2 .head{animation:hnod 3.2s 1.6s ease-in-out infinite}
+.ph.nod .hap,.ph.nod2 .hap{animation:wink 4.4s infinite}
+@keyframes wink{0%,55%{opacity:0}60%,82%{opacity:1}87%,100%{opacity:0}}
+@keyframes hnod{0%,50%,100%{transform:rotate(0)}10%,30%{transform:translateY(4%) rotate(3deg)}20%,40%{transform:translateY(-1%) rotate(-3deg)}}
+.chd .av{padding:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff4d6,#ffd98a);width:46px;height:46px}
+.chd .av svg{width:100%;height:100%}
+.m.bot{position:relative;padding-left:38px}
+.bav{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff4d6,#ffd98a);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.bav svg{width:100%;height:100%;display:block}
+.m.fresh{animation:msgin .55s cubic-bezier(.2,1.3,.4,1)}
+.m.fresh .bav{animation:bavin .6s cubic-bezier(.3,1.4,.5,1)}
+.m.fresh .bav .hap{opacity:1}
+@keyframes msgin{from{opacity:0;transform:translateX(-24px) scale(.96)}}
+@keyframes bavin{0%{transform:translateX(-60px) rotate(-30deg)}60%{transform:translateX(4px) rotate(8deg)}}
+.typing .bub{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 14px 10px}
+.rtrack{position:relative;display:block;width:160px;height:42px;overflow:hidden;border-bottom:2px dashed rgba(14,79,84,.22)}
+.rtrack.sm{display:inline-block;width:60px;height:28px;vertical-align:middle;margin-right:6px;border-bottom-color:rgba(255,255,255,.5)}
+.runner{--rw:38px;position:absolute;left:0;bottom:0;width:var(--rw);height:100%;animation:runx 2.4s ease-in-out infinite}
+.rtrack.sm .runner{--rw:24px;animation-duration:1.6s}
+.runner svg{width:100%;height:100%;display:block;animation:hopy .28s ease-in-out infinite alternate}
+.runner .hap{opacity:1}
+@keyframes runx{0%{left:0;transform:scaleX(1)}46%{left:calc(100% - var(--rw));transform:scaleX(1)}50%{left:calc(100% - var(--rw));transform:scaleX(-1)}96%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@keyframes hopy{to{transform:translateY(-5px) rotate(-5deg)}}
+.cwel{position:relative;height:88px;flex:none;display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.cwel svg{width:72px;height:auto;position:relative;z-index:1}
+.cwel .wd .legr{transform-origin:60% 3%;animation:wave2 1.6s ease-in-out infinite}
+.cwel .hap{animation:wink 4s infinite}
+.cwel .fhearts i{bottom:30px}
+@keyframes wave2{0%,100%{transform:rotate(-118deg)}50%{transform:rotate(-152deg)}}
+@media(max-width:640px){.fbub{display:none}.fb.ch{width:auto;padding:0 14px 0 4px}.fb.ch .fl{font-size:13px}.fpet{width:44px;height:44px}.fbub{font-size:12px}}
+
+/* product page: vertical thumbnails, shorter photo, tabs under the photo */
+.pdp2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"gal info" "tabs info";column-gap:clamp(20px,3vw,40px);row-gap:16px;padding-top:12px;align-items:start}
+.pdp2 .gal{grid-area:gal;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;position:static}
+.pdp2 .gal:not(:has(.thumbs)){grid-template-columns:minmax(0,1fr)}
+.pdp2 .thumbs{flex-direction:column;flex-wrap:nowrap;margin:0;gap:10px;max-height:clamp(280px,54vh,460px);overflow-y:auto;padding:3px}
+.pdp2 .thumbs button{width:70px;height:70px;flex:none;padding:4px}
+.pdp2 .gal .main{aspect-ratio:auto;height:clamp(280px,54vh,460px)}
+.pdp2 .gal .main svg{width:auto;height:74%}
+.pdp2 .info{grid-area:info;gap:10px}
+.pdp2 .ptabs{grid-area:tabs}
+.pdp2 .info h1{font-size:clamp(24px,2.3vw,32px)}
+.pdp2 .lead{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pdp2 .pbox{padding:10px 16px;gap:4px}.pdp2 .pbox .price b{font-size:28px}
+.pdp2 .opts button{padding:8px 12px}
+.pdp2 .btn.big{min-height:50px}
+.pdp2 .perks{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px}
+.pdp2 .perks div{font-size:12.5px;gap:6px;line-height:1.25}.pdp2 .perks .ico{width:26px;height:26px;flex:none}
+.pdp2 .est{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:8px 12px;gap:6px 10px}.pdp2 .est #estr{grid-column:1/-1}.pdp2 .est #estr:empty{display:none}
+.ptabs{background:var(--card);border-radius:20px;box-shadow:var(--sh1);overflow:hidden}
+.ptl{display:flex;gap:4px;padding:6px;background:var(--soft);overflow-x:auto;scrollbar-width:none}
+.ptl button{flex:none;border:0;background:none;padding:9px 14px;border-radius:12px;font:inherit;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
+.ptl button:hover{color:var(--teal2)}
+.ptl button.on{background:var(--card);color:var(--teal2);box-shadow:var(--sh1)}
+.ptp{padding:14px 18px;font-size:15px;max-height:260px;overflow:auto}.ptp p:first-child{margin-top:0}.ptp p:last-child{margin-bottom:0}
+.peek{position:absolute;left:18px;bottom:0;width:76px;height:70px;transform:translateY(105%);animation:peek 10s 1.5s ease-in-out infinite;pointer-events:none;z-index:2}
+.peek svg{width:100%;height:100%;filter:drop-shadow(0 -4px 8px rgba(0,0,0,.15))}
+.peek .hap{animation:pkhap 10s 1.5s infinite}
+@keyframes peek{0%,8%{transform:translateY(105%)}14%{transform:translateY(6%)}16%{transform:translateY(14%)}18%,34%{transform:translateY(10%) rotate(0)}24%{transform:translateY(10%) rotate(-8deg)}30%{transform:translateY(10%) rotate(6deg)}40%,100%{transform:translateY(105%)}}
+@keyframes pkhap{0%,16%{opacity:0}18%,34%{opacity:1}38%,100%{opacity:0}}
+@media(max-width:800px){
+ .pdpw .crumb{display:none}
+ .pdp2{grid-template-columns:minmax(0,1fr);grid-template-areas:"gal" "info" "tabs";padding-top:0;row-gap:12px}
+ .pdp2 .gal{display:block;position:relative;top:auto;margin-inline:calc(-1*max(16px,2.2vw))}
+ .pdp2 .gal .main{height:min(46vh,400px);border-radius:0 0 30px 30px;box-shadow:none}
+ .pdp2 .thumbs{position:absolute;left:14px;bottom:42px;flex-direction:row;max-height:none;max-width:calc(100% - 120px);overflow-x:auto;z-index:3;scrollbar-width:none}
+ .pdp2 .thumbs button{width:46px;height:46px;border-radius:12px;padding:3px;background-color:#fff!important}
+ .pdp2 .info{position:relative;z-index:4;margin:-30px calc(-1*max(16px,2.2vw)) 0;padding:16px max(16px,2.2vw) 4px;background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -14px 30px -18px rgba(0,0,0,.35)}
+ .pdp2 .info::before{content:"";width:44px;height:5px;border-radius:5px;background:var(--line);margin:-4px auto 2px}
+ .pdp2 .buy .btn.big{display:none}.pdp2 .buy{justify-content:space-between}
+ .pdp2 .ptp{max-height:none}
+ .pdp2 .zhint{display:none}
+ .peek{bottom:30px;left:auto;right:14px}
+}
+
+/* checkout: shorter, everything on one screen, pets in the header */
+.cohead{padding-top:10px;gap:10px}
+.copets{display:flex;align-items:center;gap:10px;background:var(--card);box-shadow:var(--sh1);border-radius:999px;padding:4px}
+.copets .ph{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff4d6,#ffd98a);flex:none}
+.copets>span{display:grid;line-height:1.15;padding:0 2px}.copets b{font-size:14px}.copets>span span{font-size:12px;color:var(--mut)}
+.co{padding-top:10px;gap:clamp(16px,2.6vw,32px)}
+.co section{padding:14px 18px;margin-bottom:10px}
+.co section h3{font-size:17px;margin-bottom:8px}
+.co .fld{margin-bottom:8px;gap:3px}
+.co .fld label{font-size:13px}
+.co input,.co select{min-height:42px;padding:8px 12px}
+.co h4{margin:4px 0 8px;font-size:14px}
+#shipw,.pays2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.co .opt{margin:0;padding:9px 12px;gap:10px}
+.co .opt .small{display:block;font-size:12.5px;line-height:1.3}
+.co .lnk.add{margin:-2px 0 8px}
+.co .chk.nl{margin-top:8px}
+.co .stripe{margin-top:8px}
+.place{min-height:52px}
+.sum{top:16px}
+.sumb h3{font-size:18px}
+.sum .ci{padding:6px 0}
+@media(max-width:900px){
+ .place{position:sticky;bottom:10px;z-index:5;box-shadow:0 14px 30px -8px rgba(239,75,63,.6)}
+ .copets{order:3;width:100%;justify-content:center;border-radius:18px}
+}
+
+/* thank-you page: the pets celebrate */
+.party{position:relative;height:110px;display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:-6px 0 8px}
+.party svg{width:92px;height:auto;position:relative;z-index:1;animation:jump 1.2s cubic-bezier(.3,0,.4,1) infinite}
+.party .jc{animation-delay:.6s}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.04,.96)}12%{transform:translateY(0) scale(1)}45%{transform:translateY(-18px) scale(.98,1.03)}80%{transform:translateY(0)}}
+
+@media(prefers-reduced-motion:reduce){.fbub,.peek,.runner,.runner svg,.party svg,.fscene svg.pz,.m.fresh,.m.fresh .bav{animation:none!important}.fscene .fcat{transform:scaleX(-1)}}
+.co .col2{display:grid;gap:12px;align-content:start;position:sticky;top:16px}
+.co .col2 .sum{position:static}
+.co .col2 .paysec{margin:0}
+.co .col2 .place{margin:0}
+.co .col2>p{margin:0}
+.co .paysec .pays2{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.co .col2{display:contents}.co .col2 .sum{order:-1}}
+@media(max-width:480px){.co .paysec .pays2{grid-template-columns:1fr}}
+.co .col2 .sum{padding:14px 18px}
+.co .sumb h3{font-size:16px;margin-bottom:4px}
+.co .sum .ci{grid-template-columns:46px minmax(0,1fr) auto;padding:4px 0}.co .sum .ci .im{width:46px;height:46px}
+.co .promof{margin:6px 0}.co .promof input,.co .promof .btn{min-height:38px}
+.co .sum .row{padding:2px 0}
+.co .secure{font-size:12px;margin-top:6px;padding-top:6px}
+.co .stripe{padding:8px 12px;font-size:13px}
+.co .chk.nl{margin-top:6px;font-size:14px}
+.co .paysec h3{margin-bottom:6px}

@@ -18,9 +18,10 @@ const DOGR=`<defs>
 <g class="bod"><path d="M68 232c-8-42 4-82 44-92 40 10 52 50 44 92z" fill="url(#dgBody)"/>
 <path d="M92 150c8 20 30 20 38 0 3 32-8 58-19 62-11-4-22-30-19-62z" fill="#fbe3b6" opacity=".95"/>
 <path d="M100 170l4 10M120 170l-4 10M106 190l4 8M116 190l-4 8" stroke="#e2b77c" stroke-width="2" stroke-linecap="round"/>
-<path d="M82 172c-4 28-4 46-2 58h20c0-20 0-40-2-58z" fill="#c98540"/><path d="M140 172c4 28 4 46 2 58h-20c0-20 0-40 2-58z" fill="#c98540"/>
-<ellipse cx="90" cy="229" rx="14" ry="7" fill="#e6ac66"/><ellipse cx="132" cy="229" rx="14" ry="7" fill="#e6ac66"/>
-<path d="M86 226v5M92 226v5M128 226v5M134 226v5" stroke="#a8652a" stroke-width="1.6" stroke-linecap="round"/></g>
+<path d="M82 172c-4 28-4 46-2 58h20c0-20 0-40-2-58z" fill="#c98540"/>
+<ellipse cx="90" cy="229" rx="14" ry="7" fill="#e6ac66"/>
+<path d="M86 226v5M92 226v5" stroke="#a8652a" stroke-width="1.6" stroke-linecap="round"/>
+<g class="legr"><path d="M140 172c4 28 4 46 2 58h-20c0-20 0-40 2-58z" fill="#c98540"/><ellipse cx="132" cy="229" rx="14" ry="7" fill="#e6ac66"/><path d="M128 226v5M134 226v5" stroke="#a8652a" stroke-width="1.6" stroke-linecap="round"/></g></g>
 <g class="head"><path class="earl" d="M74 66C52 74 44 110 54 136c6 12 20 8 24-6 5-20 9-44 6-62z" fill="url(#dgEar)"/>
 <path class="earr" d="M146 66c22 8 30 44 20 70-6 12-20 8-24-6-5-20-9-44-6-62z" fill="url(#dgEar)"/>
 <ellipse cx="110" cy="88" rx="41" ry="39" fill="url(#dgHead)"/>
@@ -29,6 +30,7 @@ const DOGR=`<defs>
 <g class="eyes"><circle cx="94" cy="88" r="7.5" fill="url(#dgEye)"/><circle cx="126" cy="88" r="7.5" fill="url(#dgEye)"/>
 <g class="pup"><circle cx="94" cy="88" r="3.6" fill="#050302"/><circle cx="126" cy="88" r="3.6" fill="#050302"/><circle cx="91.6" cy="85.4" r="2" fill="#fff"/><circle cx="123.6" cy="85.4" r="2" fill="#fff"/><circle cx="96.5" cy="90.5" r=".9" fill="#fff" opacity=".7"/><circle cx="128.5" cy="90.5" r=".9" fill="#fff" opacity=".7"/></g></g>
 <ellipse class="lid" cx="94" cy="88" rx="8.6" ry="8.6" fill="#cf8c44"/><ellipse class="lid" cx="126" cy="88" rx="8.6" ry="8.6" fill="#cf8c44"/>
+<g class="hap"><ellipse cx="94" cy="88" rx="9.6" ry="9.6" fill="#d38f46"/><ellipse cx="126" cy="88" rx="9.6" ry="9.6" fill="#d38f46"/><path d="M86.5 91q7.5-9 15 0M118.5 91q7.5-9 15 0" stroke="#2a160a" stroke-width="3.4" stroke-linecap="round" fill="none"/><ellipse cx="82" cy="104" rx="6.5" ry="3.6" fill="#ff7b84" opacity=".55"/><ellipse cx="138" cy="104" rx="6.5" ry="3.6" fill="#ff7b84" opacity=".55"/></g>
 <ellipse cx="110" cy="113" rx="25" ry="19" fill="url(#dgMuz)"/>
 <g class="tongue"><path d="M102 121c0 16 16 16 16 0z" fill="#ef6f7d"/><path d="M110 122v9" stroke="#c94a5a" stroke-width="1.4"/></g>
 <path d="M110 111v8M97 118c6 6 13 4 13 1 0 3 7 5 13-1" stroke="#3a2416" stroke-width="2.2" fill="none" stroke-linecap="round"/>
@@ -62,6 +64,7 @@ const CATR=`<defs>
 <g class="pup"><ellipse class="slit" cx="95" cy="90" rx="2.2" ry="6.4" fill="#0a0d06"/><ellipse class="slit" cx="125" cy="90" rx="2.2" ry="6.4" fill="#0a0d06"/><circle cx="92.6" cy="87.4" r="1.6" fill="#fff"/><circle cx="122.6" cy="87.4" r="1.6" fill="#fff"/></g>
 <path d="M84 90c4-8 18-8 22 0M114 90c4-8 18-8 22 0" stroke="#2b3336" stroke-width="1.4" fill="none"/></g>
 <ellipse class="lid" cx="95" cy="88" rx="12" ry="7" fill="#8f9ca1"/><ellipse class="lid" cx="125" cy="88" rx="12" ry="7" fill="#8f9ca1"/>
+<g class="hap"><ellipse cx="95" cy="90" rx="12.6" ry="8.6" fill="#8f9ca1"/><ellipse cx="125" cy="90" rx="12.6" ry="8.6" fill="#8f9ca1"/><path d="M86 93q9-11 18 0M116 93q9-11 18 0" stroke="#2b3336" stroke-width="3.2" stroke-linecap="round" fill="none"/><ellipse cx="82" cy="106" rx="6" ry="3.4" fill="#ff8ca0" opacity=".6"/><ellipse cx="138" cy="106" rx="6" ry="3.4" fill="#ff8ca0" opacity=".6"/></g>
 <path d="M105 102h10l-5 6z" fill="#e88a9a"/><path d="M110 108v4M104 114c3 2 6 0 6-2 0 2 3 4 6 2" stroke="#4d585d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <g class="whisk" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"><path d="M96 108l-30-6M96 112l-30 2M96 116l-28 8M124 108l30-6M124 112l30 2M124 116l28 8"/></g></g></g>`;
 
@@ -91,6 +94,20 @@ function petFx(){
   svg.querySelector('.pup').style.transform=`translate(${(dx/m*2.4*k).toFixed(2)}px,${(dy/m*2*k).toFixed(2)}px)`}},{passive:true});
 }
 /* Copies of the pet drawings need their own gradient ids */
+let uid=0;const nid=()=>'u'+(++uid);
+/* wraps a pet so it can walk in from the back, sit, nod and wave (see .act in pro.css) */
+const actor=svg=>svg.replace('</defs>','</defs><g class="actor"><g class="bob">')+'</g></g>';
+const petHead=(kind,cls='')=>`<svg class="pz p${kind} ph ${cls}" viewBox="${kind==='cat'?'60 34 100 106':'48 42 124 112'}" aria-hidden="true">${sfx(kind==='cat'?CATR:DOGR,nid())}</svg>`;
+const petBody=(kind,cls='')=>`<svg class="pz p${kind} ${cls}" viewBox="0 0 220 240" aria-hidden="true">${sfx(kind==='cat'?CATR:DOGR,nid())}</svg>`;
+/* logo badge: a dog and a cat run in from the back, play together and run off again, on a loop */
+const logoAnim=()=>{const k=nid();return `<svg class="pz lgo" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lc${k}"><circle cx="50" cy="50" r="50"/></clipPath><radialGradient id="lb${k}" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ff7a63"/><stop offset="1" stop-color="#e2392e"/></radialGradient></defs>
+<circle cx="50" cy="50" r="50" fill="url(#lb${k})"/><g clip-path="url(#lc${k})"><g class="lgp" transform="translate(-10 -6) scale(3)" opacity=".95">${paw(20,21,1,'#fff')}</g>
+<ellipse class="lgs" cx="50" cy="86" rx="36" ry="5" fill="#000" opacity=".14"/>
+<g class="lgd pdog"><svg x="-4" y="34" width="58" height="50" viewBox="40 40 140 120">${sfx(DOGR,'d'+k)}</svg></g>
+<g class="lgc pcat"><svg x="50" y="29" width="48" height="54" viewBox="60 38 100 112">${sfx(CATR,'c'+k)}</svg></g>
+<path class="lgh" d="M50 30s-7-4.4-9.2-8.8C39.400 18 41.400 14.400 45 14.400c2 0 3.400 1.100 5 2.900 1.600-1.800 3-2.900 5-2.900 3.600 0 5.600 3.600 4.200 6.800C57 25.600 50 30 50 30z" fill="#fff"/>
+<path class="lgh2" d="M30 24s-4-2.500-5.200-5c-.8-1.800.3-3.900 2.300-3.900 1.100 0 1.900.6 2.900 1.700.9-1 1.700-1.700 2.800-1.700 2 0 3.200 2 2.400 3.900C34 21.500 30 24 30 24z" fill="#ffd24d"/></g></svg>`};
+const HEARTS=n=>[...Array(n)].map((_,i)=>`<i style="--x:${8+i*84/n}%;--d:${2.6+i%3*.7}s;--dl:${-i*.45}s;--s:${.55+i%3*.2}">${HEART}</i>`).join('');
 const sfx=(svg,s)=>svg.replace(/id="([^"]+)"/g,`id="$1${s}"`).replace(/url\(#([^)]+)\)/g,`url(#$1${s})`);
 const petKind=p=>p&&p.pet==='cat'?'cat':p&&p.pet==='dog'?'dog':(Math.random()<.5?'cat':'dog');
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
@@ -211,8 +228,8 @@ function home(){
  <nav class="side" aria-label="Shop by category"><h3>${ic('grid')} Shop by category</h3><div class="sl">${cats.map(c=>`<a href="/c/${esc(c.k)}"><span class="ich">${ic(c.icon)}</span><span class="cn">${esc(c.name)}</span><span class="cc">${cnt(c.k)}</span>${ic('r','ico chev')}</a>`).join('')}</div><a class="all" href="/shop">View all products ${ic('arw')}</a></nav>
  <div class="slider" id="sl"><div class="slides" id="sls">${slides.map(([c,k,h,p,href,b,bc,svg],i)=>`<div class="slide ${c}${i?'':' cur'}"><div class="sx"><span class="k">${k}</span><h2 class="sh1">${h}</h2><p>${p}</p><a class="btn ${bc}" href="${href}">${b} ${ic('arw')}</a></div><div class="sa">${svg}</div></div>`).join('')}</div>
  <button class="sbtn l" data-a="sp" aria-label="Previous slide">${ic('l')}</button><button class="sbtn r" data-a="sn" aria-label="Next slide">${ic('r')}</button><div class="dots" id="dots">${slides.map((_,i)=>`<button data-a="sd" data-i="${i}" aria-label="Slide ${i+1}"${i?'':' class="on"'}><i></i></button>`).join('')}</div></div>
- <div class="pbn"><a class="d" href="/shop/dogs"><span class="bk">For dogs</span><h3>Shop for dogs</h3><p>${L.filter(p=>p.pet!=='cat').length} products: food, chews, beds, leashes</p><span class="go">Shop dogs ${ic('arw')}</span><svg class="pz pdog" viewBox="0 0 220 240" aria-hidden="true">${DOGR}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a>
- <a class="c" href="/shop/cats"><span class="bk">For cats</span><h3>Shop for cats</h3><p>${L.filter(p=>p.pet!=='dog').length} products: food, toys, trees, litter</p><span class="go">Shop cats ${ic('arw')}</span><svg class="pz pcat" viewBox="0 0 220 240" aria-hidden="true">${CATR}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a></div>
+ <div class="pbn"><a class="d" href="/shop/dogs"><span class="bk">For dogs</span><h3>Shop for dogs</h3><p>${L.filter(p=>p.pet!=='cat').length} products: food, chews, beds, leashes</p><span class="go">Shop dogs ${ic('arw')}</span><svg class="pz pdog act" viewBox="0 0 220 240" aria-hidden="true">${actor(DOGR)}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a>
+ <a class="c" href="/shop/cats"><span class="bk">For cats</span><h3>Shop for cats</h3><p>${L.filter(p=>p.pet!=='dog').length} products: food, toys, trees, litter</p><span class="go">Shop cats ${ic('arw')}</span><svg class="pz pcat act" viewBox="0 0 220 240" aria-hidden="true">${actor(CATR)}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a></div>
  </section></div>
  ${L.length?`<section class="trend"><div class="w sh"><div><span class="eyebrow">${ic('bolt')} Hot right now</span><h2>Trending this week</h2></div><a class="more" href="/shop">View all products ${ic('arw')}</a></div>
  <div class="mq" aria-label="Trending products, row one"><div class="trk">${[...r1,...r1].map(mini).join('')}</div></div>
@@ -271,10 +288,12 @@ function pdp(slug){
  const rel=products.filter(x=>x.id!==p.id&&(x.cat===p.cat||x.pet===p.pet)).slice(0,4);
  const off=p.was&&!p.sz?p.was-p.p:0;
  const cat=CATLIST.find(c=>c.k===p.cat);
- const acc=(k,t,body,open)=>`<details class="acc" ${open?'open':''}><summary>${t}${ic('r','ico chev')}</summary><div>${body}</div></details>`;
- return `<div class="w"><div class="crumb"><a href="/">Home</a>${ic('r')}<a href="${p.pet==='cat'?'/shop/cats':'/shop/dogs'}">${esc(PETS[p.pet])}</a>${ic('r')}<a href="/c/${esc(p.cat)}">${esc(CATS[p.cat]||p.cat)}</a>${ic('r')}<span>${esc(p.n)}</span></div>
- <div class="pdp"><div class="gal"><div class="main" id="gmain" style="background:${v.u?'#fff':v.bg}">${v.u?`<img src="${esc(v.u)}" alt="${esc(p.alt||p.n)}" id="gimg">`:`<div class="zoom" style="transform:scale(${v.z})">${art(p.art,p.c)}</div>`}${tagEl(p)}<span class="zhint">${ic('zoom')} Hover to zoom</span></div>
- ${views.length>1?`<div class="thumbs">${views.map((x,i)=>`<button data-a="img" data-i="${i}" class="${s.img===i?'on':''}" style="background:${x.u?'#fff':x.bg}" aria-label="View ${i+1}">${x.u?`<img src="${esc(x.u)}" alt="">`:art(p.art,p.c)}</button>`).join('')}</div>`:''}</div>
+ const kind=p.pet==='cat'?'cat':'dog';
+ const tabs=[['d','Description'],...(p.f&&p.f.length?[['f','Key features']]:[]),['s','Details'],['h','Shipping & returns']];
+ if(!tabs.find(t=>t[0]===s.tab))s.tab='d';
+ return `<div class="w pdpw"><div class="crumb"><a href="/">Home</a>${ic('r')}<a href="${p.pet==='cat'?'/shop/cats':'/shop/dogs'}">${esc(PETS[p.pet])}</a>${ic('r')}<a href="/c/${esc(p.cat)}">${esc(CATS[p.cat]||p.cat)}</a>${ic('r')}<span>${esc(p.n)}</span></div>
+ <div class="pdp2"><div class="gal">${views.length>1?`<div class="thumbs">${views.map((x,i)=>`<button data-a="img" data-i="${i}" class="${s.img===i?'on':''}" style="background:${x.u?'#fff':x.bg}" aria-label="View ${i+1}">${x.u?`<img src="${esc(x.u)}" alt="">`:art(p.art,p.c)}</button>`).join('')}</div>`:''}
+ <div class="main" id="gmain" style="background:${v.u?'#fff':v.bg}">${v.u?`<img src="${esc(v.u)}" alt="${esc(p.alt||p.n)}" id="gimg">`:`<div class="zoom" style="transform:scale(${v.z})">${art(p.art,p.c)}</div>`}${tagEl(p)}<span class="zhint">${ic('zoom')} Hover to zoom</span><span class="peek">${petHead(kind)}</span></div></div>
  <div class="info"><div class="meta"><a href="/c/${esc(p.cat)}" class="chip">${ic(catIcon(p.cat))}${esc(CATS[p.cat]||p.cat)}</a><span class="chip ghost">${esc(PETS[p.pet])}</span><span class="mut small">SKU ${esc(p.sku||'TT-'+p.id)}</span></div>
  <h1>${esc(p.n)}</h1><span class="brand">by <b>${esc(p.brand||'Tail Trail')}</b></span>
  <div class="pbox"><div class="price"><b>${money(pr)}</b>${off?`<s>${money(p.was)}</s><span class="save">Save ${money(off)}</span>`:''}<span class="mut small">CAD</span></div>
@@ -284,15 +303,19 @@ function pdp(slug){
  <div class="buy"><div class="qty"><button data-a="pq" data-d="-1" aria-label="Decrease quantity">−</button><span id="pqv">${s.q}</span><button data-a="pq" data-d="1" aria-label="Increase quantity">+</button></div>
  <button class="btn s big" data-a="padd" ${p.stock<=0?'disabled':''}>${ic('cart')} Add to cart</button><button class="btn p big" data-a="pbuy" ${p.stock<=0?'disabled':''}>${ic('bolt')} Buy now</button>
  <button class="ib heart${wish.includes(p.id)?' on':''} hb" data-a="wish" data-id="${p.id}" aria-label="Save to wishlist">${ic('heart')}</button></div>
- <div class="perks"><div>${ic('truck')}<span><b>Free shipping</b> in Canada over $${SHIP.freeCA}</span></div><div>${ic('ret')}<span><b>30-day returns</b> on unopened items</span></div><div>${ic('shield')}<span><b>Secure checkout</b> · ${payWords()}</span></div></div>
+ <div class="perks"><div>${ic('truck')}<span><b>Free shipping</b> over $${SHIP.freeCA}</span></div><div>${ic('ret')}<span><b>30-day</b> returns</span></div><div>${ic('shield')}<span><b>Secure</b> checkout</span></div></div>
  <form class="est" data-f="est"><span class="lbl">${ic('pin')} Delivery estimate</span><div><input id="pc" placeholder="Postal or ZIP code" aria-label="Postal or ZIP code"><button class="btn o sm">Check</button></div><div id="estr" class="small"></div></form>
- <div class="accs">${acc('d','Description',`<p>${esc(p.d)}</p>`,true)}
- ${p.f&&p.f.length?acc('f','Key features',`<ul class="ticks">${p.f.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>`,true):''}
- ${acc('s','Product details',`<table class="spec"><tr><td>SKU</td><td>${esc(p.sku||'')}</td></tr><tr><td>Brand</td><td>${esc(p.brand||'Tail Trail')}</td></tr><tr><td>For</td><td>${esc(PETS[p.pet])}</td></tr><tr><td>Category</td><td>${esc(CATS[p.cat]||p.cat)}</td></tr>${p.sz?`<tr><td>Sizes</td><td>${p.sz.map(x=>esc(x[0])).join(', ')}</td></tr>`:''}${p.w?`<tr><td>Weight</td><td>${p.w>=1000?(p.w/1000)+' kg':p.w+' g'}</td></tr>`:''}</table>`)}
- ${acc('h','Shipping & returns',`<p><b>Canada:</b> free Canada Post Expedited on orders over $${SHIP.freeCA}. Faster options at checkout.</p><p><b>United States:</b> free on orders over $${SHIP.freeUS}. Import duties may apply.</p><p><b>Returns:</b> unopened items can be returned within 30 days of delivery.</p>`)}</div>
- </div></div>
+ </div>
+ <div class="ptabs"><div class="ptl" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-a="ptab" data-k="${k}" class="${s.tab===k?'on':''}" aria-selected="${s.tab===k}">${t}</button>`).join('')}</div><div class="ptp" id="ptp" role="tabpanel">${ptab(p,s.tab)}</div></div>
+ </div>
  ${rel.length?`<section class="band" style="padding-inline:0"><div class="sh"><div><span class="eyebrow">${ic('paw')} Pairs well</span><h2>You may also like</h2></div>${cat?`<a class="more" href="/c/${esc(cat.k)}">More ${esc(cat.name)} ${ic('arw')}</a>`:''}</div><div class="grid">${rel.map(card).join('')}</div></section>`:''}</div>
  ${recentRow(p.id)}`;
+}
+function ptab(p,k){
+ if(k==='f')return `<ul class="ticks">${(p.f||[]).map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>`;
+ if(k==='s')return `<table class="spec"><tr><td>SKU</td><td>${esc(p.sku||'')}</td></tr><tr><td>Brand</td><td>${esc(p.brand||'Tail Trail')}</td></tr><tr><td>For</td><td>${esc(PETS[p.pet])}</td></tr><tr><td>Category</td><td>${esc(CATS[p.cat]||p.cat)}</td></tr>${p.sz?`<tr><td>Sizes</td><td>${p.sz.map(x=>esc(x[0])).join(', ')}</td></tr>`:''}${p.w?`<tr><td>Weight</td><td>${p.w>=1000?(p.w/1000)+' kg':p.w+' g'}</td></tr>`:''}</table>`;
+ if(k==='h')return `<p><b>Canada:</b> free Canada Post Expedited on orders over $${SHIP.freeCA}. Faster options at checkout.</p><p><b>United States:</b> free on orders over $${SHIP.freeUS}. Import duties may apply.</p><p><b>Returns:</b> unopened items can be returned within 30 days of delivery.</p>`;
+ return `<p>${esc(p.d)}</p>`;
 }
 function mobileBar(){
  const b=$('#mbar'),m=location.pathname.match(/^\/p\/(.+)/),p=m&&(prodBySlug(decodeURIComponent(m[1]))||prodById(+m[1]));
@@ -331,7 +354,7 @@ function checkout(){
  const c=st.co,pm=payMethods();if(!pm.find(m=>m[0]===c.pay))c.pay=pm[0]?.[0]||null;
  const v=load('tt_contact',{});if(v.ad2)c.apt=true;
  const btn=c.pay==='paypal'?'Continue to PayPal':c.pay==='card'?'Pay securely':'Place order';
- return `<div class="w"><div class="cohead"><a href="/" class="logo">${logo}<b>Tail Trail</b></a><span class="secure-pill">${ic('shield')} Secure checkout</span></div>
+ return `<div class="w"><div class="cohead"><a href="/" class="logo">${logoAnim()}<b>Tail Trail</b></a><div class="copets" aria-hidden="true">${petHead('dog','nod')}<span><b>Almost there!</b><span>Your pets are excited</span></span>${petHead('cat','nod2')}</div><span class="secure-pill">${ic('shield')} Secure checkout</span></div>
  <div class="co"><form data-f="order" id="cof" novalidate>
  ${c.err?`<div class="alert" role="alert">${esc(c.err)}</div>`:''}
  <section><h3>Contact</h3><div class="f2"><div class="fld"><label for="em">Email</label><input id="em" type="email" required autocomplete="email" placeholder="you@example.com" value="${esc(v.em)}"></div><div class="fld"><label for="ph">Phone <span class="mut">(for delivery)</span></label><input id="ph" type="tel" autocomplete="tel" value="${esc(v.ph)}"></div></div></section>
@@ -340,15 +363,15 @@ function checkout(){
  <div class="fld"><label for="ad">Address</label><input id="ad" required autocomplete="address-line1" placeholder="Street and number" value="${esc(v.ad)}"></div>
  ${c.apt?`<div class="fld"><label for="ad2">Apartment, suite</label><input id="ad2" autocomplete="address-line2" value="${esc(v.ad2)}"></div>`:'<button type="button" class="lnk add" data-a="apt">+ Add apartment or suite</button>'}
  <div class="f4"><div class="fld"><label for="city">City</label><input id="city" required autocomplete="address-level2" value="${esc(v.city)}"></div><div class="fld" id="provw">${provField()}</div><div class="fld"><label for="pz" id="pzl">${c.country==='CA'?'Postal code':'ZIP'}</label><input id="pz" required autocomplete="postal-code" value="${esc(v.pz)}" ${c.country==='CA'?'pattern="[A-Za-z]\\d[A-Za-z] ?\\d[A-Za-z]\\d" placeholder="A1A 1A1"':'pattern="\\d{5}(-\\d{4})?" placeholder="12345"'}></div><div class="fld"><label for="ctry">Country</label><select id="ctry" data-c="country" autocomplete="country"><option value="CA" ${c.country==='CA'?'selected':''}>Canada</option><option value="US" ${c.country==='US'?'selected':''}>USA</option></select></div></div>
- <h4>Shipping</h4><div id="shipw">${shipList()}</div></section>
- <section><h3>Payment</h3>
- ${pm.length?`<div class="pays2">${pm.map(m=>`<label class="opt"><input type="radio" name="pay" value="${m[0]}" data-c="pay" ${c.pay===m[0]?'checked':''}><span class="grow"><b>${m[1]}</b><span class="mut small">${m[2]}</span></span>${m[3]?ic(m[3]):''}</label>`).join('')}</div>`:'<div class="alert">Online payments are being set up. Please check back soon or contact us to order.</div>'}
+ <h4>Shipping</h4><div id="shipw">${shipList()}</div></section></form>
+ <div class="col2"><aside class="sum" id="sum">${summary()}</aside>
+ <section class="paysec"><h3>Payment</h3>
+ ${pm.length?`<div class="pays2">${pm.map(m=>`<label class="opt"><input type="radio" form="cof" name="pay" value="${m[0]}" data-c="pay" ${c.pay===m[0]?'checked':''}><span class="grow"><b>${m[1]}</b><span class="mut small">${m[2]}</span></span>${m[3]?ic(m[3]):''}</label>`).join('')}</div>`:'<div class="alert">Online payments are being set up. Please check back soon or contact us to order.</div>'}
  ${c.pay==='etransfer'?`<div class="stripe">After you place the order we’ll show the e-Transfer details and email them to you.</div>`:''}
  ${c.pay==='cod'?`<div class="stripe">${esc(PAY.codNote||'Pay when your order arrives.')}</div>`:''}
- <label class="chk nl"><input type="checkbox" id="nl"> Email me new arrivals and offers</label></section>
- <button class="btn p place" id="placebtn" ${!pm.length||c.busy?'disabled':''}>${c.busy?'<span class="spin"></span> Processing…':`${ic('shield')} ${btn} · <span id="pt">${money(coTotals().total)}</span>`}</button>
- <p class="mut small center">By placing an order you agree to Tail Trail’s terms and <a href="/help#returns">return policy</a>.</p></form>
- <aside class="sum" id="sum">${summary()}</aside></div></div>`;
+ <label class="chk nl"><input type="checkbox" form="cof" id="nl"> Email me new arrivals and offers</label></section>
+ <button class="btn p place" id="placebtn" form="cof" ${!pm.length||c.busy?'disabled':''}>${c.busy?`<span class="rtrack sm"><span class="runner">${petBody('dog')}</span></span> Processing…`:`${ic('shield')} ${btn} · <span id="pt">${money(coTotals().total)}</span>`}</button>
+ <p class="mut small center">By placing an order you agree to Tail Trail’s terms and <a href="/help#returns">return policy</a>.</p></div></div></div>`;
 }
 function updCo(){const w=$('#shipw');if(!w)return;w.innerHTML=shipList();$('#sum').innerHTML=summary();const pt=$('#pt');if(pt)pt.textContent=money(coTotals().total)}
 const formVals=()=>{const g=id=>(document.getElementById(id)?.value||'').trim();const o={em:g('em'),fn:g('fn'),ln:g('ln'),ad:g('ad'),ad2:g('ad2'),city:g('city'),pz:g('pz'),ph:g('ph')};return o};
@@ -372,7 +395,7 @@ function thanks(){
  if(o===null)return `<div class="w band loading"><span class="spin"></span> Loading your order…</div>`;
  if(!o)return `<div class="w band">${empty('We couldn’t open that order','Use the link in your confirmation email, or look it up with your order number.','/track','Track an order')}</div>`;
  const paid=o.payment_status==='paid',et=o.status==='Awaiting e-Transfer',cod=!!o.cod&&!paid,pending=!paid&&!et&&!cod;
- return `<div class="w band narrow"><div class="box"><div class="okrow"><span class="ok${pending?' wait':''}">${ic(pending?'card':'check')}</span><div><span class="mut">Order ${esc(o.no)}</span><h1>${pending?'Payment not completed':`Thank you, ${esc(o.first_name)}!`}</h1></div></div>
+ return `<div class="w band narrow"><div class="box">${pending?'':`<div class="party" aria-hidden="true">${petBody('dog','jd')}${petBody('cat','jc')}<span class="fhearts">${HEARTS(7)}</span></div>`}<div class="okrow"><span class="ok${pending?' wait':''}">${ic(pending?'card':'check')}</span><div><span class="mut">Order ${esc(o.no)}</span><h1>${pending?'Payment not completed':`Thank you, ${esc(o.first_name)}!`}</h1></div></div>
  ${et&&o.etransfer?`<div class="etr"><b>Send your Interac e-Transfer</b><div class="row"><span>Amount</span><b>${money(o.total)} CAD</b></div><div class="row"><span>Send to</span><b>${esc(o.etransfer.email)}</b></div><div class="row"><span>Message</span><b>${esc(o.no)}</b></div><p class="small">${esc(o.etransfer.note)}</p></div>`:''}
  ${cod?`<div class="etr"><b>Cash on delivery</b><div class="row"><span>Amount to pay on delivery</span><b>${money(o.total)} CAD</b></div><p class="small">${esc(o.cod)}</p></div>`:''}
  ${pending?`<p>We didn’t receive the payment for this order. If you were charged, contact us at ${esc(STORE.supportEmail||STORE.email||'')} with your order number; otherwise you can place the order again.</p><a class="btn p" href="/checkout">Back to checkout</a>`:`<p>${et?`We’ve emailed these details to <b>${esc(o.email)}</b>. We’ll confirm and ship as soon as your e-Transfer arrives.`:`Your order is confirmed and a receipt is on its way to <b>${esc(o.email)}</b>.`} You can follow it any time on the tracking page.</p>${timeline(o)}`}
@@ -492,16 +515,16 @@ const chatLog=load('tt_chat',[]);
 function fab(){
  const f=$('#fab');let h='';
  if(CHAT.whatsapp)h+=`<a class="fb wa" href="https://wa.me/${esc(CHAT.whatsapp)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${ic('wa')}<span>WhatsApp</span></a>`;
- if(CHAT.on)h+=`<button class="fb ch" data-a="chat" aria-label="Open chat">${ic('chat')}<span>Ask us</span></button>`;
+ if(CHAT.on)h+=`<button class="fb ch" data-a="chat" aria-label="Ask a question"><i class="fpet">${petHead('dog','wink')}</i><b class="fl">Ask a question</b><i class="fbub" aria-hidden="true">Woof! Need help?</i></button>`;
  f.innerHTML=h;
 }
-const chatMsg=m=>`<div class="m ${m.role}"><div class="bub">${esc(m.text).replace(/\n/g,'<br>')}</div>${(m.products||[]).length?`<div class="cprods">${m.products.map(p=>`<div class="cp"><a href="/p/${esc(p.slug)}" class="im" style="background:${TINT[p.id%3]}">${p.img?`<img src="${esc(p.img)}" alt="">`:art(p.art,p.c)}</a><span><a href="/p/${esc(p.slug)}"><b>${esc(p.n)}</b></a><span class="mut small">${p.from?'From ':''}${money(p.p)}</span></span><button class="btn s sm" data-a="add" data-id="${p.id}">${ic('cart')}</button></div>`).join('')}</div>`:''}${(m.links||[]).length?`<div class="clinks">${m.links.map(l=>`<a href="${esc(l.href)}">${esc(l.label)} ${ic('arw')}</a>`).join('')}</div>`:''}</div>`;
+const chatMsg=m=>`<div class="m ${m.role}${m.fresh?' fresh':''}">${m.role==='bot'?`<span class="bav">${petHead(m.pet||'dog')}</span>`:''}<div class="bub">${esc(m.text).replace(/\n/g,'<br>')}</div>${(m.products||[]).length?`<div class="cprods">${m.products.map(p=>`<div class="cp"><a href="/p/${esc(p.slug)}" class="im" style="background:${TINT[p.id%3]}">${p.img?`<img src="${esc(p.img)}" alt="">`:art(p.art,p.c)}</a><span><a href="/p/${esc(p.slug)}"><b>${esc(p.n)}</b></a><span class="mut small">${p.from?'From ':''}${money(p.p)}</span></span><button class="btn s sm" data-a="add" data-id="${p.id}">${ic('cart')}</button></div>`).join('')}</div>`:''}${(m.links||[]).length?`<div class="clinks">${m.links.map(l=>`<a href="${esc(l.href)}">${esc(l.label)} ${ic('arw')}</a>`).join('')}</div>`:''}</div>`;
 function chatUI(open){
  const c=$('#chat');c.hidden=!open;$('#fab').classList.toggle('hide',open);
  if(!open)return;
  const log=chatLog.length?chatLog:[{role:'bot',text:CHAT.greeting||'Hi! How can I help?'}];
- c.innerHTML=`<div class="chd"><span class="av">${logo}</span><div><b>${esc(CHAT.botName||'Trail Buddy')}</b><span class="small"><i class="dot"></i> Online · replies instantly</span></div><button class="ib" data-a="chatx" aria-label="Close chat">${ic('x')}</button></div>
- <div class="cbody" id="cbody">${log.map(chatMsg).join('')}</div>
+ c.innerHTML=`<div class="chd"><span class="av">${petHead('dog','nod')}</span><div><b>${esc(CHAT.botName||'Trail Buddy')}</b><span class="small"><i class="dot"></i> Online · replies instantly</span></div><button class="ib" data-a="chatx" aria-label="Close chat">${ic('x')}</button></div>
+ <div class="cbody" id="cbody"><div class="cwel" aria-hidden="true">${petBody('dog','wd')}${petBody('cat','wc')}<span class="fhearts">${HEARTS(5)}</span></div>${log.map(chatMsg).join('')}</div>
  <div class="quick">${['Shipping','Returns','Track my order','Dog food','Cat toys','Payment options'].map(q=>`<button data-a="cq2" data-q="${q}">${q}</button>`).join('')}</div>
  <form class="cin" data-f="chat"><input id="cmsg" placeholder="Ask about a product…" autocomplete="off" aria-label="Your message" maxlength="400"><button class="btn p" aria-label="Send">${ic('send')}</button></form>
  ${CHAT.whatsapp?`<a class="cwa" href="https://wa.me/${esc(CHAT.whatsapp)}" target="_blank" rel="noopener">${ic('wa')} Prefer a person? Chat on WhatsApp</a>`:''}`;
@@ -510,9 +533,9 @@ function chatUI(open){
 async function ask(text){
  text=text.trim();if(!text)return;
  const b=$('#cbody');
- chatLog.push({role:'user',text});b.insertAdjacentHTML('beforeend',chatMsg({role:'user',text})+'<div class="m bot typing" id="typing"><div class="bub"><i></i><i></i><i></i></div></div>');b.scrollTop=b.scrollHeight;
+ chatLog.push({role:'user',text});b.insertAdjacentHTML('beforeend',chatMsg({role:'user',text})+`<div class="m bot typing" id="typing"><div class="bub"><span class="rtrack"><span class="runner">${petBody(Math.random()<.5?'dog':'cat')}</span></span><span class="small mut">Fetching your answer…</span></div></div>`);b.scrollTop=b.scrollHeight;
  try{const r=await api('/api/chat',{method:'POST',body:{message:text,history:chatLog.slice(-7,-1)}});
-  const m={role:'bot',text:r.reply,products:r.products,links:r.links};chatLog.push(m);$('#typing')?.remove();b.insertAdjacentHTML('beforeend',chatMsg(m))}
+  const m={role:'bot',text:r.reply,products:r.products,links:r.links};chatLog.push(m);$('#typing')?.remove();b.insertAdjacentHTML('beforeend',chatMsg({...m,fresh:1}))}
  catch(e){$('#typing')?.remove();b.insertAdjacentHTML('beforeend',chatMsg({role:'bot',text:e.message}))}
  save('tt_chat',chatLog.slice(-20));b.scrollTop=b.scrollHeight;
 }
@@ -537,6 +560,7 @@ document.addEventListener('click',e=>{
  else if(act==='htab'){st.tab=b.dataset.k;go(true)}
  else if(act==='size'){st.pdp.size=b.dataset.s;go(true)}
  else if(act==='img'){st.pdp.img=+b.dataset.i;go(true)}
+ else if(act==='ptab'){st.pdp.tab=b.dataset.k;const p=prodById(st.pdp.id);$('#ptp').innerHTML=ptab(p,st.pdp.tab);document.querySelectorAll('[data-a="ptab"]').forEach(x=>{const on=x.dataset.k===st.pdp.tab;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)})}
  else if(act==='pq'){st.pdp.q=Math.max(1,st.pdp.q+ +b.dataset.d);$('#pqv').textContent=st.pdp.q}
  else if(act==='padd'){addCart(st.pdp.id,st.pdp.size,st.pdp.q);celebrate(b,prodById(st.pdp.id),st.pdp.size,st.pdp.q)}
  else if(act==='apx')hidePop();
@@ -582,7 +606,7 @@ function staticBits(){
  $('#trust').innerHTML=[['truck',`Free shipping over $${SHIP.freeCA}`,'Across Canada, fully tracked'],['ret','30-day easy returns','On unopened items'],['shield','Secure checkout',payWords()],['leaf','Canadian brand','Ships to Canada & the US']].map(([i,a,b])=>`<div><span class="tic">${ic(i)}</span><p><b>${a}</b><span>${b}</span></p></div>`).join('');
  document.querySelectorAll('footer [data-i],#nav [data-i]').forEach(a=>{if(!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin',ic(a.dataset.i))});
  $('#pays').innerHTML=[['VISA','color:#1a1f71;font-style:italic;font-size:15px'],['<svg width="30" height="18" viewBox="0 0 30 18" aria-label="Mastercard"><circle cx="10" cy="9" r="8" fill="#eb001b"/><circle cx="20" cy="9" r="8" fill="#f79e1b" opacity=".9"/></svg>',''],['AMEX','background:#2e77bc;color:#fff'],['<span style="color:#003087">Pay</span><span style="color:#009cde">Pal</span>','display:flex;font-style:italic'],['Apple Pay','background:#000;color:#fff'],['G Pay','color:#3c4043'],['Interac','background:#fdb913;color:#000'],...(PAY.cod?[['Cash on delivery','font-size:12px;color:#13232a']]:[])].map(([t,c])=>`<span style="${c}">${t}</span>`).join('');
- $('#lg').innerHTML=logo;$('#lg2').innerHTML=logo;$('#qbtn').innerHTML=ic('search');
+ $('#lg').innerHTML=logoAnim();$('#lg2').innerHTML=logoAnim();$('#qbtn').innerHTML=ic('search');
  if(!$('#trk svg'))$('#trk').insertAdjacentHTML('afterbegin',ic('truck'));if(!$('#wl svg'))$('#wl').insertAdjacentHTML('afterbegin',ic('heart'));if(!$('#cb svg'))$('#cb').insertAdjacentHTML('afterbegin',ic('cart'));
  if(S.tagline)$('#ftag').textContent=S.tagline;
  $('#yr').textContent=new Date().getFullYear();if(S.trademark)$('#tmno').textContent=S.trademark;
@@ -628,6 +652,6 @@ async function loadOrder(){
   staticBits();tags();petFx();
   if(location.pathname==='/thanks')loadOrder();
   go();track('view');
- }catch(e){app.innerHTML=`<div class="w band">${empty('The store is taking a short break','We couldn’t load products just now. Please refresh in a minute.','/','Refresh')}</div>`}
+ }catch(e){console.error(e);app.innerHTML=`<div class="w band">${empty('The store is taking a short break','We couldn’t load products just now. Please refresh in a minute.','/','Refresh')}</div>`}
 })();
 }
