@@ -779,3 +779,36 @@ footer.ft{overflow:hidden;isolation:isolate}
 .co .stripe{padding:8px 12px;font-size:13px}
 .co .chk.nl{margin-top:6px;font-size:14px}
 .co .paysec h3{margin-bottom:6px}
+
+/* ===== v5: real walking pets (side view, jointed legs) driven by script ===== */
+.wk,.wk *{transform-box:view-box!important;transform-origin:0 0!important}
+.wk .hap{opacity:0;animation:none!important;transition:opacity .25s}.wk.happy .hap{opacity:1}
+.wk .weye{transition:opacity .25s}.wk.happy .weye{opacity:0}
+.stage .st{opacity:0;transform-origin:50% 100%}
+.stage .st .toy{display:none}
+.stage .st.on .hap{animation:sqhap var(--sd,7.6s) both}
+.stage.pdog .st.on .head,.stage.pcat .st.on .head{animation:sqnod var(--sd,7.6s) ease-in-out both}
+.stage.pdog .st.on .legr{transform-origin:60% 3%;animation:sqwave var(--sd,7.6s) ease-in-out both}
+.stage.pcat .st.on .bat{transform-origin:0 100%;animation:sqcwave var(--sd,7.6s) ease-in-out both}
+@keyframes sqhap{0%,6%{opacity:0}11%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes sqnod{0%,12%{transform:rotate(0) translateY(0)}16%,24%{transform:rotate(0) translateY(5%)}20%,28%{transform:rotate(0) translateY(-1%)}32%{transform:rotate(0)}38%{transform:rotate(-6deg)}46%,78%{transform:rotate(6deg)}86%,100%{transform:rotate(0)}}
+@keyframes sqwave{0%,42%{transform:rotate(0)}48%{transform:rotate(-150deg)}53%,63%{transform:rotate(-122deg)}58%,68%{transform:rotate(-152deg)}74%{transform:rotate(-140deg)}82%,100%{transform:rotate(0)}}
+@keyframes sqcwave{0%,42%,84%,100%{transform:rotate(16deg)}48%,58%,68%{transform:rotate(-16deg)}53%,63%,74%{transform:rotate(14deg)}}
+.pbn svg.stage{overflow:hidden}
+/* footer: positions come from the script */
+.fscene svg.pz.stage{left:0!important;animation:none!important;transform:none;will-change:transform;overflow:visible}
+.fscene svg.fdog.stage{z-index:2}
+.ghrt{position:absolute;left:50%;bottom:64px;width:0;height:0;z-index:3;pointer-events:none}
+.ghrt i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;color:var(--coral);opacity:0;animation:ghr 2s ease-out var(--dl) forwards}
+.ghrt i:nth-child(3n){color:var(--sun)}
+.ghrt i svg{width:100%;height:100%;fill:currentColor}
+@keyframes ghr{0%{transform:translate(0,10px) scale(.2);opacity:0}18%{opacity:1}100%{transform:translate(var(--x),-90px) scale(var(--s));opacity:0}}
+/* logo */
+.lgo .lgp{animation:none!important;opacity:1}
+.lgo .lgh,.lgo .lgh2{animation:none;opacity:0}
+.lgo.greet .lgh{animation:lgpop 3.2s ease-out .3s both}
+.lgo.greet .lgh2{animation:lgpop 3s ease-out 1.2s both}
+@keyframes lgpop{0%{opacity:0;transform:translateY(6px) scale(.3)}14%{opacity:1;transform:translateY(0) scale(1.15)}24%{transform:scale(1)}70%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-10px) scale(.8)}}
+.fscene{height:186px}
+.ftalk{top:14px;transform:none}
+@media(max-width:640px){.fscene{height:140px}.ftalk{top:6px}}

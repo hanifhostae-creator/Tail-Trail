@@ -68,6 +68,141 @@ const CATR=`<defs>
 <path d="M105 102h10l-5 6z" fill="#e88a9a"/><path d="M110 108v4M104 114c3 2 6 0 6-2 0 2 3 4 6 2" stroke="#4d585d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <g class="whisk" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"><path d="M96 108l-30-6M96 112l-30 2M96 116l-28 8M124 108l30-6M124 112l30 2M124 116l28 8"/></g></g></g>`;
 
+/* Side-view walking dog and cat (facing right, ground at y=182) and the engine that moves them.
+   Legs are two-part rigs (thigh + lower leg) driven by a 4-beat walk cycle tied to distance travelled,
+   so the feet never slide and the legs slow down and settle as a pet comes to a stop. */
+const WLEG=(x,y,o,front,c1,c2,w1,w2,pr)=>`<g data-leg="${front?'f':'h'}" data-x="${x}" data-y="${y}" data-k="29" data-o="${o}"><path d="M${x} ${y}v29" stroke="${c1}" stroke-width="${w1}" stroke-linecap="round"/><g class="lo"><path d="M${x} ${y+29}V176" stroke="${c1}" stroke-width="${w2}" stroke-linecap="round"/><ellipse cx="${x+3}" cy="178.5" rx="${pr}" ry="${pr*.56}" fill="${c2}"/></g></g>`;
+const WDOG=`<defs>
+<linearGradient id="wdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eab06a"/><stop offset=".62" stop-color="#cf8a42"/><stop offset="1" stop-color="#a8652a"/></linearGradient>
+<radialGradient id="wdH" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2c07a"/><stop offset=".6" stop-color="#d9964c"/><stop offset="1" stop-color="#a8652a"/></radialGradient>
+<linearGradient id="wdE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b46a2c"/><stop offset="1" stop-color="#7c4416"/></linearGradient>
+<radialGradient id="wdM" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff1d8"/><stop offset="1" stop-color="#e9c48e"/></radialGradient>
+</defs>
+<ellipse cx="136" cy="183" rx="84" ry="7" fill="#000" opacity=".16"/>
+<g class="wb">
+<path class="wt" d="M56 100C34 92 24 72 30 52c3-8 11-7 10 1-3 16 4 32 20 40z" fill="url(#wdE)"/>
+${WLEG(96,120,.5,0,'#9a5a22','#8a4f1e',16,11,8)}${WLEG(150,122,.75,1,'#9a5a22','#8a4f1e',13,10,8)}
+<path d="M50 104C52 80 92 70 128 72c26 1 44 4 54 18 10 16 6 40-10 48-28 10-84 10-108 2C46 136 46 118 50 104z" fill="url(#wdB)"/>
+<path d="M74 140c26 6 66 6 94-2" stroke="#9a5a22" stroke-width="2.4" opacity=".28" fill="none" stroke-linecap="round"/>
+${WLEG(82,122,0,0,'#c98540','#e6ac66',18,12,9)}${WLEG(162,124,.25,1,'#c98540','#e6ac66',14,11,9)}
+<ellipse cx="80" cy="114" rx="27" ry="25" fill="url(#wdB)"/>
+<path d="M62 100c8-10 24-12 34-6" stroke="#f6cf92" stroke-width="3" opacity=".6" fill="none" stroke-linecap="round"/>
+<ellipse cx="160" cy="112" rx="18" ry="22" fill="url(#wdB)"/>
+<path d="M150 96c6-22 26-36 44-34l10 28c-14 8-32 18-46 22z" fill="url(#wdB)"/>
+<path d="M170 92c16 4 22 26 10 44-8-12-12-30-10-44z" fill="#fbe3b6"/>
+<path d="M172 72c8 14 20 22 34 20l-1 8c-16 2-30-6-39-22z" fill="#e0392f"/><circle cx="192" cy="101" r="4.6" fill="#ffcf3f"/><circle cx="190.6" cy="99.6" r="1.5" fill="#fff" opacity=".6"/>
+<g class="wh">
+<path d="M204 40c9 0 13 10 9 21-3-4-8-8-13-10z" fill="#7c4416"/>
+<ellipse cx="200" cy="60" rx="25" ry="23" fill="url(#wdH)"/>
+<path d="M212 54c14-4 30 0 32 12 1 10-10 14-24 14-10 0-16-6-16-14z" fill="url(#wdM)"/>
+<ellipse cx="241" cy="61" rx="6.5" ry="5.2" fill="#1c1410"/><ellipse cx="239" cy="59" rx="2.4" ry="1.4" fill="#fff" opacity=".5"/>
+<path class="wtg" d="M223 73c0 10 4 15 9 15s6-6 4-14z" fill="#ef6f7d"/>
+<path d="M241 68c-4 6-14 8-23 4" stroke="#3a2416" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M207 44q6-3 11 0" stroke="#8a4f1c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
+<g class="weye"><circle cx="213" cy="52" r="4.8" fill="#2a160a"/><circle cx="214.5" cy="50.5" r="1.7" fill="#fff"/></g>
+<g class="hap"><path d="M208 53q5.5-6.5 11 0" stroke="#2a160a" stroke-width="2.8" fill="none" stroke-linecap="round"/><ellipse cx="216" cy="66" rx="5" ry="3" fill="#ff7b84" fill-opacity=".55"/></g>
+<path class="we" d="M186 42c-14 2-21 24-13 42 4 8 14 7 16-3 2-12 3-26-3-39z" fill="url(#wdE)"/>
+</g></g>`;
+const WCAT=`<defs>
+<linearGradient id="wcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8b3b7"/><stop offset=".62" stop-color="#7e8b90"/><stop offset="1" stop-color="#5a666b"/></linearGradient>
+<radialGradient id="wcH" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#b9c4c8"/><stop offset=".6" stop-color="#8a979c"/><stop offset="1" stop-color="#5f6b70"/></radialGradient>
+<radialGradient id="wcE" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e9f57a"/><stop offset=".6" stop-color="#9fcf3a"/><stop offset="1" stop-color="#4e7d1c"/></radialGradient>
+</defs>
+<ellipse cx="126" cy="183" rx="80" ry="7" fill="#000" opacity=".16"/>
+<g class="wb">
+<g class="wt"><path d="M58 108C30 106 14 82 20 52c2-10 12-9 11 1-4 22 6 42 30 46z" fill="url(#wcB)"/><path d="M21 68l9 2M23 84l9-2M33 98l6-7" stroke="#4d585d" stroke-width="3" stroke-linecap="round"/></g>
+${WLEG(98,124,.5,0,'#5f6b70','#c9d1d4',12,9,7)}${WLEG(150,126,.75,1,'#5f6b70','#c9d1d4',10,8,7)}
+<path d="M54 112c2-22 40-30 84-28 24 1 40 6 46 20 6 16-2 32-18 36-30 6-76 6-100 0-12-4-14-16-12-28z" fill="url(#wcB)"/>
+<path d="M86 88l4 12M104 86l2 13M122 86v13M140 88l-2 12" stroke="#4d585d" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+${WLEG(84,126,0,0,'#7e8b90','#eef2f3',13,10,8)}${WLEG(162,128,.25,1,'#7e8b90','#eef2f3',11,9,8)}
+<ellipse cx="82" cy="120" rx="24" ry="22" fill="url(#wcB)"/>
+<path d="M70 110c6 2 10 8 11 14M66 124c6 2 9 6 10 10" stroke="#4d585d" stroke-width="3" stroke-linecap="round" fill="none" opacity=".5"/>
+<ellipse cx="160" cy="118" rx="15" ry="19" fill="url(#wcB)"/>
+<path d="M152 102c6-18 20-28 34-26l6 24c-12 6-26 12-36 14z" fill="url(#wcB)"/>
+<path d="M170 102c12 6 14 24 4 34-6-10-8-24-4-34z" fill="#eef2f3"/>
+<g class="wh">
+<path d="M198 64l12-26 4 31z" fill="#5f6b70"/>
+<ellipse cx="194" cy="80" rx="23" ry="20" fill="url(#wcH)"/>
+<ellipse cx="211" cy="88" rx="11" ry="8" fill="#f2f4f5"/>
+<g class="we"><path d="M176 68l2-31 18 22z" fill="#7e8b90"/><path d="M180 62l1-17 10 13z" fill="#f2a5b0"/></g>
+<path d="M186 64l2 8M194 62v9" stroke="#4d585d" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+<g class="weye"><path d="M198 77c3-5 11-5 13 0-2 5-10 5-13 0z" fill="url(#wcE)"/><ellipse cx="205" cy="77" rx="1.4" ry="3.6" fill="#0a0d06"/><circle cx="203.4" cy="75.4" r="1" fill="#fff"/></g>
+<g class="hap"><path d="M198 79q6.5-7 13 0" stroke="#2b3336" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="206" cy="91" rx="4.5" ry="2.6" fill="#ff8ca0" fill-opacity=".6"/></g>
+<path d="M218 83h5l-2.5 3z" fill="#e88a9a"/><path d="M220.5 86c-1 3-5 4-8 2" stroke="#4d585d" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<g stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".9"><path d="M211 88l27-4M211 91l27 2M211 94l23 7"/></g>
+</g></g>`;
+const WP={dog:{ax:136,hx:186,hy:80,tx:56,ty:98,ex:186,ey:44},cat:{ax:126,hx:182,hy:94,tx:58,ty:106,ex:186,ey:60}};
+const STRIDE=50; // walker units of ground covered per full leg cycle
+function mkWalker(root,kind,svg){
+ const wk=root.querySelector('.wk'),q=c=>wk.querySelector(c);
+ return {kind,svg,wk,st:root.querySelector('.st'),P:WP[kind],bb:q('.wb'),hd:q('.wh'),tl:q('.wt'),er:q('.we'),tg:q('.wtg'),
+  legs:[...wk.querySelectorAll('[data-leg]')].map(g=>({g,lo:g.querySelector('.lo'),x:+g.dataset.x,y:+g.dataset.y,k:+g.dataset.k,o:+g.dataset.o,f:g.dataset.leg==='f'})),
+  x:0,y:0,s:1,dir:1,sq:1,wo:1,so:0,ss:1,ph:0,mv:0,happy:false,steps:[],i:0,el:0,dur:0};
+}
+function posePet(a,t){
+ const m=a.mv,ph=a.ph,P=a.P,r=v=>v.toFixed(2);
+ for(const L of a.legs){const th=2*Math.PI*((ph+L.o)%1);
+  L.g.setAttribute('transform',`rotate(${r(-27*m*Math.cos(th))} ${L.x} ${L.y})`);
+  L.lo.setAttribute('transform',`rotate(${r(m*(L.f?42:30)*Math.max(0,-Math.sin(th)))} ${L.x} ${L.y+L.k})`)}
+ a.bb.setAttribute('transform',`translate(0 ${r(-m*2.4*(.5+.5*Math.cos(4*Math.PI*ph)))})`);
+ const idle=a.happy?7*Math.sin(t/240):2.5*Math.sin(t/900);
+ a.hd.setAttribute('transform',`rotate(${r(m*2.6*Math.sin(4*Math.PI*ph+.9)+(1-m)*idle)} ${P.hx} ${P.hy})`);
+ a.tl.setAttribute('transform',`rotate(${r((a.happy?20:11)*Math.sin(t/(a.happy?105:(m>.3?170:320))))} ${P.tx} ${P.ty})`);
+ if(a.er)a.er.setAttribute('transform',`rotate(${r(m*7*Math.sin(4*Math.PI*ph+1.4)+(a.happy?5*Math.sin(t/240+1):0))} ${P.ex} ${P.ey})`);
+ if(a.tg)a.tg.setAttribute('transform',`translate(0 ${r(1.3*Math.sin(t/110))})`);
+ if(a.wk.classList.contains('happy')!==a.happy)a.wk.classList.toggle('happy',a.happy);
+ const [X,Y,S]=a.fix||[a.x,a.y,a.s];
+ if(a.fix)a.svg.style.transform=`translate3d(${r(a.x)}px,0,0)`;
+ a.wk.setAttribute('transform',`translate(${r(X)} ${r(Y)}) scale(${(a.dir*S*a.sq).toFixed(4)} ${S.toFixed(4)}) translate(${-P.ax} -182)`);
+ a.wk.style.opacity=r(a.wo);
+ if(a.st){a.st.style.opacity=r(a.so);a.st.style.transform=a.ss===1?'':`scale(${r(a.ss)})`}
+}
+const ease=f=>f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+const lerp=(a,b,f)=>a+(b-a)*f;
+/* Steps: walk {to:a=>[x,y,s], d:ms|null (null = natural pace), fin, fout}, turn {to:'sit'|'walk', dir}, sit {d}, stand {d, on, off},
+   flip {dir}, wait {d}, set {fn} */
+function stepPet(a,dt,t){
+ const S=a.steps[a.i];
+ if(a.el===0){
+  if(S.t==='walk'){a.f0=[a.x,a.y,a.s];a.f1=S.to(a);const dist=Math.hypot(a.f1[0]-a.f0[0],a.f1[1]-a.f0[1]);a.dur=S.d||Math.max(600,dist/a.speed(a)*1000);a.vavg=dist/a.dur*1000}
+  else if(S.t==='turn'){a.dur=560;if(S.to==='walk'&&S.dir)a.dir=S.dir;if(S.to==='sit'&&a.st){a.st.classList.remove('on');void a.st.getBoundingClientRect();a.st.classList.add('on')}}
+  else if(S.t==='flip'){a.dur=420;a.fd=S.dir}
+  else if(S.t==='set'){S.fn(a);a.dur=0}
+  else a.dur=S.d;
+  if(S.t==='stand'){a.happy=true;S.on&&S.on(a)}
+ }
+ a.el+=dt;const f=a.dur?Math.min(1,a.el/a.dur):1;
+ if(S.t==='walk'){
+  const e=ease(f),nx=lerp(a.f0[0],a.f1[0],e),ny=lerp(a.f0[1],a.f1[1],e),ns=lerp(a.f0[2],a.f1[2],e);
+  const d=Math.hypot(nx-a.x,ny-a.y),sp=d/Math.max(dt,1)*1000,stride=STRIDE*(a.fix?a.fix[2]*a.svg.clientWidth/220:ns);
+  a.ph=(a.ph+d/stride)%1;a.x=nx;a.y=ny;a.s=ns;
+  const tgt=Math.min(1,sp/(Math.max(a.vavg,.001)*.55));a.mv+=(tgt-a.mv)*Math.min(1,dt/140);
+  if(S.fin)a.wo=Math.min(1,a.el/500);if(S.fout)a.wo=Math.min(1,Math.max(0,(a.dur-a.el)/500));
+ }else{
+  a.mv+=(0-a.mv)*Math.min(1,dt/120);
+  if(S.t==='turn'){const k=ease(f);
+   if(S.to==='sit'){a.wo=1-k;a.sq=lerp(1,.45,k);a.so=k;a.ss=lerp(.94,1,k)}
+   else{a.wo=k;a.sq=lerp(.45,1,k);a.so=1-k;if(f>=1&&a.st)a.st.classList.remove('on')}}
+  else if(S.t==='flip'){if(f<.5)a.sq=1-2*f;else{if(a.dir!==a.fd)a.dir=a.fd;a.sq=2*f-1}}
+  else if(S.t==='wait')a.wo=0;
+ }
+ if(f>=1){if(S.t==='stand'){a.happy=false;S.off&&S.off(a)}a.i=(a.i+1)%a.steps.length;a.el=0}
+}
+const STAGES=[];let praf=0,plast=0;
+function petLoop(now){
+ const dt=plast?Math.min(50,now-plast):16;plast=now;let any=false;
+ for(let k=STAGES.length-1;k>=0;k--){const s=STAGES[k];
+  if(!s.el.isConnected){pio.unobserve(s.el);STAGES.splice(k,1);continue}
+  if(!s.vis)continue;any=true;
+  for(const a of s.pets){stepPet(a,dt,now);posePet(a,now)}s.after&&s.after(s,now)}
+ if(any)praf=requestAnimationFrame(petLoop);else{praf=0;plast=0}
+}
+const pio=new IntersectionObserver(es=>{for(const e of es){if(e.target._stage)e.target._stage.vis=e.isIntersecting}if(!praf&&!document.hidden)praf=requestAnimationFrame(petLoop)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!praf){plast=0;praf=requestAnimationFrame(petLoop)}});
+function addStage(el,pets,after){const s={el,pets,after,vis:false};el._stage=s;STAGES.push(s);
+ if(RM){for(const a of pets){a.mv=0;posePet(a,0)}return}
+ pio.observe(el)}
+
 /* Paw-trail and click effects (desktop with a mouse; off for reduced motion) */
 const PAWSVG='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.8" cy="9.6" r="2.3"/><circle cx="9.6" cy="5.6" r="2.3"/><circle cx="14.4" cy="5.6" r="2.3"/><circle cx="18.2" cy="9.6" r="2.3"/></svg>';
 function petFx(){
@@ -101,12 +236,10 @@ const petHead=(kind,cls='')=>`<svg class="pz p${kind} ph ${cls}" viewBox="${kind
 const petBody=(kind,cls='')=>`<svg class="pz p${kind} ${cls}" viewBox="0 0 220 240" aria-hidden="true">${sfx(kind==='cat'?CATR:DOGR,nid())}</svg>`;
 /* logo badge: a dog and a cat run in from the back, play together and run off again, on a loop */
 const logoAnim=()=>{const k=nid();return `<svg class="pz lgo" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lc${k}"><circle cx="50" cy="50" r="50"/></clipPath><radialGradient id="lb${k}" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ff7a63"/><stop offset="1" stop-color="#e2392e"/></radialGradient></defs>
-<circle cx="50" cy="50" r="50" fill="url(#lb${k})"/><g clip-path="url(#lc${k})"><g class="lgp" transform="translate(-10 -6) scale(3)" opacity=".95">${paw(20,21,1,'#fff')}</g>
-<ellipse class="lgs" cx="50" cy="86" rx="36" ry="5" fill="#000" opacity=".14"/>
-<g class="lgd pdog"><svg x="-4" y="34" width="58" height="50" viewBox="40 40 140 120">${sfx(DOGR,'d'+k)}</svg></g>
-<g class="lgc pcat"><svg x="50" y="29" width="48" height="54" viewBox="60 38 100 112">${sfx(CATR,'c'+k)}</svg></g>
-<path class="lgh" d="M50 30s-7-4.4-9.2-8.8C39.400 18 41.400 14.400 45 14.400c2 0 3.400 1.100 5 2.900 1.600-1.800 3-2.900 5-2.900 3.600 0 5.600 3.600 4.200 6.800C57 25.600 50 30 50 30z" fill="#fff"/>
-<path class="lgh2" d="M30 24s-4-2.500-5.200-5c-.8-1.800.3-3.900 2.300-3.900 1.100 0 1.900.6 2.900 1.700.9-1 1.700-1.700 2.800-1.700 2 0 3.200 2 2.400 3.900C34 21.500 30 24 30 24z" fill="#ffd24d"/></g></svg>`};
+<circle cx="50" cy="50" r="50" fill="url(#lb${k})"/><g clip-path="url(#lc${k})"><g class="lgp" transform="translate(-10 -6) scale(3)">${paw(20,21,1,'#fff')}</g>
+<g class="wk lwd">${sfx(WDOG,'d'+k)}</g><g class="wk lwc">${sfx(WCAT,'c'+k)}</g>
+<path class="lgh" d="M51 44s-7-4.4-9.2-8.8C40.4 32 42.4 28.4 46 28.4c2 0 3.4 1.1 5 2.9 1.6-1.8 3-2.9 5-2.9 3.6 0 5.6 3.6 4.2 6.8C58 39.6 51 44 51 44z" fill="#fff"/>
+<path class="lgh2" d="M36 36s-4-2.5-5.2-5c-.8-1.8.3-3.9 2.3-3.9 1.1 0 1.9.6 2.9 1.7.9-1 1.7-1.7 2.8-1.7 2 0 3.2 2 2.4 3.9C40 33.5 36 36 36 36z" fill="#ffd24d"/></g></svg>`};
 const HEARTS=n=>[...Array(n)].map((_,i)=>`<i style="--x:${8+i*84/n}%;--d:${2.6+i%3*.7}s;--dl:${-i*.45}s;--s:${.55+i%3*.2}">${HEART}</i>`).join('');
 const sfx=(svg,s)=>svg.replace(/id="([^"]+)"/g,`id="$1${s}"`).replace(/url\(#([^)]+)\)/g,`url(#$1${s})`);
 const petKind=p=>p&&p.pet==='cat'?'cat':p&&p.pet==='dog'?'dog':(Math.random()<.5?'cat':'dog');
@@ -116,11 +249,55 @@ function footerFx(){
  const f=$('footer.ft');if(!f||f.querySelector('.fscene'))return;
  const hearts=[...Array(10)].map((_,i)=>`<i style="--x:${i<5?8+i*4:72+(i-5)*4}%;--d:${3.5+Math.random()*2.5}s;--dl:${-Math.random()*6}s;--s:${.6+Math.random()*.7}">${i%3?HEART:PAWSVG}</i>`).join('');
  f.insertAdjacentHTML('afterbegin',`<div class="fscene" aria-hidden="true"><div class="w fsw">
-  <svg class="pz pdog fdog" viewBox="0 0 220 240">${sfx(DOGR,'F')}</svg>
+  <svg class="pz pdog fdog stage" viewBox="0 0 220 240" style="--sd:5.4s"><g class="st">${sfx(DOGR,'F')}</g><g class="wk">${sfx(WDOG,nid())}</g></svg>
   <div class="ftalk"><b>Happy pets, happy homes</b><span>${HEART} Loved by dogs &amp; cats across Canada ${HEART}</span></div>
-  <svg class="pz pcat fcat" viewBox="0 0 220 240">${sfx(CATR,'F')}</svg>
+  <svg class="pz pcat fcat stage" viewBox="0 0 220 240" style="--sd:5.4s"><g class="st">${sfx(CATR,'F')}</g><g class="wk">${sfx(WCAT,nid())}</g></svg>
   <div class="fhearts">${hearts}</div></div><div class="fground"></div></div>`);
 }
+/* Hero banners: each pet walks in from the back, turns and sits, smiles, nods and waves, then turns and walks away */
+function heroPets(){
+ const cfg=[['hdog','dog',[58,190,.34],[112,234,.84],1,0],['hcat','cat',[166,190,.34],[110,234,.84],-1,2]];
+ for(const [id,kind,back,front,dir,start] of cfg){
+  const el=document.getElementById(id);if(!el||el._stage)continue;
+  const a=mkWalker(el,kind,el);el.style.setProperty('--sd','7.6s');
+  a.steps=[{t:'walk',to:()=>front,d:4800,fin:1},{t:'turn',to:'sit'},{t:'sit',d:7600},{t:'turn',to:'walk',dir:-dir},{t:'walk',to:()=>back,d:4800,fout:1},{t:'wait',d:1300},{t:'set',fn:a=>{a.dir=dir;[a.x,a.y,a.s]=back;a.wo=0}}];
+  a.dir=dir;
+  if(start===0||RM){[a.x,a.y,a.s]=RM?front:back;a.wo=0;a.so=RM?1:0}
+  else{[a.x,a.y,a.s]=front;a.wo=0;a.so=1;a.st.classList.add('on')}
+  a.i=RM?2:start;addStage(el,[a]);
+ }
+}
+/* Footer: dog and cat sit on opposite sides, then walk to the middle, greet each other, carry on to the other side and sit again */
+function footerPets(f){
+ const fsw=f.querySelector('.fsw'),ds=f.querySelector('.fdog'),cs=f.querySelector('.fcat');if(!ds||ds._stage)return;
+ const pad=()=>parseFloat(getComputedStyle(fsw).paddingLeft)||16,pw=()=>ds.clientWidth||150,W=()=>fsw.clientWidth;
+ const L=()=>pad(),R=()=>W()-pad()-pw(),mL=()=>W()/2-pw()*.9,mR=()=>W()/2-pw()*.12;
+ const hearts=()=>{const h=document.createElement('div');h.className='ghrt';h.innerHTML=[...Array(7)].map((_,i)=>`<i style="--x:${(i-3)*16}px;--s:${.7+Math.random()*.6};--dl:${i*.12}s">${i%3?HEART:PAWSVG}</i>`).join('');f.querySelector('.fscene').appendChild(h);setTimeout(()=>h.remove(),2600)};
+ const mk=(svg,kind)=>{const a=mkWalker(svg,kind,svg);a.fix=[110,234,.84];a.speed=a=>STRIDE*.84*a.svg.clientWidth/220*1.6;return a};
+ const d=mk(ds,'dog'),c=mk(cs,'cat'),sit={t:'sit',d:5400},hi=on=>({t:'stand',d:2800,on});
+ const go=x=>({t:'walk',to:()=>[x(),0,1]});
+ d.steps=[sit,{t:'turn',to:'walk',dir:1},go(mL),hi(hearts),go(R),{t:'turn',to:'sit'},sit,{t:'turn',to:'walk',dir:-1},go(mR),hi(hearts),go(L),{t:'turn',to:'sit'}];
+ c.steps=[sit,{t:'turn',to:'walk',dir:-1},go(mR),hi(),go(L),{t:'turn',to:'sit'},sit,{t:'turn',to:'walk',dir:1},go(mL),hi(),go(R),{t:'turn',to:'sit'}];
+ d.x=L();c.x=R();for(const a of [d,c]){a.s=1;a.wo=0;a.so=1;a.st.classList.add('on')}
+ addStage(f.querySelector('.fscene'),[d,c]);
+}
+/* Logo badge: the dog and the cat walk in, meet nose to nose, play, then turn and walk off */
+function logoPets(){
+ for(const el of document.querySelectorAll('svg.lgo')){if(el._stage)continue;
+  const d=mkWalker(el.querySelector('.lwd').parentNode,'dog',el),c=mkWalker(el.querySelector('.lwc').parentNode,'cat',el);
+  d.wk=el.querySelector('.lwd');c.wk=el.querySelector('.lwc');
+  for(const [a,w] of [[d,d.wk],[c,c.wk]]){const q=x=>w.querySelector(x);Object.assign(a,{bb:q('.wb'),hd:q('.wh'),tl:q('.wt'),er:q('.we'),tg:q('.wtg'),st:null,legs:[...w.querySelectorAll('[data-leg]')].map(g=>({g,lo:g.querySelector('.lo'),x:+g.dataset.x,y:+g.dataset.y,k:+g.dataset.k,o:+g.dataset.o,f:g.dataset.leg==='f'}))})}
+  const greet={on:()=>el.classList.add('greet'),off:()=>el.classList.remove('greet')};
+  d.steps=[{t:'walk',to:()=>[30,80,.22],d:2600,fin:1},{t:'stand',d:3400,...greet},{t:'flip',dir:-1},{t:'walk',to:()=>[-34,80,.22],d:2600,fout:1},{t:'wait',d:1500},{t:'set',fn:a=>{a.dir=1;a.x=-34;a.wo=0}}];
+  c.steps=[{t:'walk',to:()=>[72,80,.22],d:2600,fin:1},{t:'stand',d:3400},{t:'flip',dir:1},{t:'walk',to:()=>[136,80,.22],d:2600,fout:1},{t:'wait',d:1500},{t:'set',fn:a=>{a.dir=-1;a.x=136;a.wo=0}}];
+  Object.assign(d,{x:RM?30:-34,y:80,s:.22,dir:1,wo:RM?1:0,happy:RM});Object.assign(c,{x:RM?72:136,y:80,s:.22,dir:-1,wo:RM?1:0,happy:RM});
+  const paw=el.querySelector('.lgp');
+  addStage(el,[d,c],()=>{paw.style.opacity=Math.max(0,Math.min(1,(4-d.x)/30)).toFixed(2)});
+  if(RM)paw.style.opacity=0;
+ }
+}
+const initPets=()=>{heroPets();logoPets()};
+
 /* Add to cart: the pet carries the product up to the cart, then a small card slides in */
 function burstAt(r){
  const box=document.createElement('div');box.className='fxl';box.setAttribute('aria-hidden','true');document.body.appendChild(box);
@@ -228,8 +405,8 @@ function home(){
  <nav class="side" aria-label="Shop by category"><h3>${ic('grid')} Shop by category</h3><div class="sl">${cats.map(c=>`<a href="/c/${esc(c.k)}"><span class="ich">${ic(c.icon)}</span><span class="cn">${esc(c.name)}</span><span class="cc">${cnt(c.k)}</span>${ic('r','ico chev')}</a>`).join('')}</div><a class="all" href="/shop">View all products ${ic('arw')}</a></nav>
  <div class="slider" id="sl"><div class="slides" id="sls">${slides.map(([c,k,h,p,href,b,bc,svg],i)=>`<div class="slide ${c}${i?'':' cur'}"><div class="sx"><span class="k">${k}</span><h2 class="sh1">${h}</h2><p>${p}</p><a class="btn ${bc}" href="${href}">${b} ${ic('arw')}</a></div><div class="sa">${svg}</div></div>`).join('')}</div>
  <button class="sbtn l" data-a="sp" aria-label="Previous slide">${ic('l')}</button><button class="sbtn r" data-a="sn" aria-label="Next slide">${ic('r')}</button><div class="dots" id="dots">${slides.map((_,i)=>`<button data-a="sd" data-i="${i}" aria-label="Slide ${i+1}"${i?'':' class="on"'}><i></i></button>`).join('')}</div></div>
- <div class="pbn"><a class="d" href="/shop/dogs"><span class="bk">For dogs</span><h3>Shop for dogs</h3><p>${L.filter(p=>p.pet!=='cat').length} products: food, chews, beds, leashes</p><span class="go">Shop dogs ${ic('arw')}</span><svg class="pz pdog act" viewBox="0 0 220 240" aria-hidden="true">${actor(DOGR)}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a>
- <a class="c" href="/shop/cats"><span class="bk">For cats</span><h3>Shop for cats</h3><p>${L.filter(p=>p.pet!=='dog').length} products: food, toys, trees, litter</p><span class="go">Shop cats ${ic('arw')}</span><svg class="pz pcat act" viewBox="0 0 220 240" aria-hidden="true">${actor(CATR)}</svg><i class="bbl b1"></i><i class="bbl b2"></i></a></div>
+ <div class="pbn"><a class="d" href="/shop/dogs"><span class="bk">For dogs</span><h3>Shop for dogs</h3><p>${L.filter(p=>p.pet!=='cat').length} products: food, chews, beds, leashes</p><span class="go">Shop dogs ${ic('arw')}</span><svg class="pz pdog stage" id="hdog" viewBox="0 0 220 240" aria-hidden="true"><g class="st">${DOGR}</g><g class="wk">${sfx(WDOG,nid())}</g></svg><i class="bbl b1"></i><i class="bbl b2"></i></a>
+ <a class="c" href="/shop/cats"><span class="bk">For cats</span><h3>Shop for cats</h3><p>${L.filter(p=>p.pet!=='dog').length} products: food, toys, trees, litter</p><span class="go">Shop cats ${ic('arw')}</span><svg class="pz pcat stage" id="hcat" viewBox="0 0 220 240" aria-hidden="true"><g class="st">${CATR}</g><g class="wk">${sfx(WCAT,nid())}</g></svg><i class="bbl b1"></i><i class="bbl b2"></i></a></div>
  </section></div>
  ${L.length?`<section class="trend"><div class="w sh"><div><span class="eyebrow">${ic('bolt')} Hot right now</span><h2>Trending this week</h2></div><a class="more" href="/shop">View all products ${ic('arw')}</a></div>
  <div class="mq" aria-label="Trending products, row one"><div class="trk">${[...r1,...r1].map(mini).join('')}</div></div>
@@ -469,7 +646,7 @@ function go(keep){
  else title={'/':'Tail Trail | Pet supplies for dogs and cats in Canada','/shop':'All products | Tail Trail','/shop/dogs':'Dog supplies | Tail Trail','/shop/cats':'Cat supplies | Tail Trail','/deals':'Deals | Tail Trail','/checkout':'Checkout | Tail Trail','/track':'Track your order | Tail Trail','/help':'Help | Tail Trail','/thanks':'Your order | Tail Trail','/wishlist':'Wishlist | Tail Trail','/search':'Search | Tail Trail'}[path];
  if(title)document.title=title;
  if(!keep){if(location.hash&&document.getElementById(location.hash.slice(1)))setTimeout(()=>document.getElementById(location.hash.slice(1)).scrollIntoView(),30);else window.scrollTo(0,0);openCart(false)}
- hdr();mobileBar();
+ hdr();mobileBar();initPets();
  clearInterval(timer);
  const s=$('#sls');
  if(s){s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===i));[...s.children].forEach((c,k)=>c.classList.toggle('cur',k===i))},{passive:true});
@@ -615,7 +792,7 @@ function staticBits(){
  const row=(i,l,v,href)=>v?`<a ${href?`href="${esc(href)}"`:''} class="crow"><span class="ich">${ic(i)}</span><span><small>${l}</small>${esc(v)}</span></a>`:'';
  $('#fcontact').innerHTML=row('mail','Info',S.infoEmail||S.email,'mailto:'+(S.infoEmail||S.email))+row('tag','Sales',S.salesEmail,'mailto:'+S.salesEmail)+row('chat','Support',S.supportEmail,'mailto:'+S.supportEmail)+row('phone','Phone',S.phone,'tel:'+String(S.phone||'').replace(/[^\d+]/g,''))+row('wa','WhatsApp',S.whatsapp?'Message us':'',S.whatsapp?'https://wa.me/'+S.whatsapp.replace(/\D/g,''):'')+row('clock','Hours',S.hours);
  const navLinks=$('#nav');navLinks.querySelectorAll('a[href^="/c/"]').forEach(a=>{if(!products.some(p=>p.cat===a.getAttribute('href').slice(3)))a.remove()});
- fab();footerFx();
+ fab();footerFx();footerPets($('footer.ft'));initPets();
 }
 function tags(){
  if(SEO.gaId){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(SEO.gaId);document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',SEO.gaId)}
