@@ -46,9 +46,10 @@ app.use((req, res, next) => {
   if (state.mode === 'ready' || req.path.startsWith('/setup') || /\.(css|js|svg|png|ico|woff2?)$/.test(req.path)) return next();
   if (req.path.startsWith('/api/')) return res.status(503).json({ error: 'The store is not set up yet' });
   if (state.mode === 'setup') return res.redirect('/setup/');
-  res.status(503).type('html').send(`<!DOCTYPE html><meta name="viewport" content="width=device-width"><title>Tail Trail</title>
+  // Never let a browser or the hosting CDN keep this page; it reloads itself until the store is ready.
+  res.status(503).set({ 'Cache-Control': 'no-store', 'Retry-After': '5' }).type('html').send(`<!DOCTYPE html><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="5"><title>Tail Trail</title>
     <body style="font-family:system-ui;padding:40px;max-width:560px;margin:auto"><h1>We'll be right back</h1>
-    <p>The store can't reach its database right now. It tries again every 30 seconds.</p></body>`);
+    <p>The store is starting up. This page refreshes by itself in a few seconds.</p></body>`);
 });
 app.get('/setup', (req, res, next) => (req.originalUrl.split('?')[0] === '/setup' ? res.redirect('/setup/') : next()));
 app.use('/setup', (req, res, next) => (state.mode === 'setup' ? next() : res.redirect('/admin/')));
@@ -88,13 +89,16 @@ app.listen(config.port, () => {
   else start();
 });
 
+// Right after a deploy the database can take a moment to answer: retry quickly at first, then every 30s.
+let tries = 0;
 async function start() {
   try {
     await migrate();
-    state.mode = 'ready'; state.error = '';
+    state.mode = 'ready'; state.error = ''; tries = 0;
   } catch (e) {
     state.mode = 'db-error'; state.error = e.message;
-    console.error('Could not connect to the database (retrying in 30s):', e.message);
-    setTimeout(start, 30000);
+    const wait = Math.min(30000, 2000 * 2 ** tries++);
+    console.error(`Could not connect to the database (retrying in ${wait / 1000}s):`, e.message);
+    setTimeout(start, wait);
   }
 }
