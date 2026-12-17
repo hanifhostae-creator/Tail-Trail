@@ -87,14 +87,64 @@ function petFx(){
    spawn('fxb c'+(i%3),e.clientX,e.clientY,ico[i],`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--s:${.7+Math.random()*.5};--r:${Math.random()*80-40}deg`)}
  });
  // banner pets look at the pointer
- addEventListener('pointermove',e=>{for(const svg of document.querySelectorAll('.pbn svg.pz')){const b=svg.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.36,dx=e.clientX-cx,dy=e.clientY-cy,m=Math.hypot(dx,dy)||1,k=Math.min(1,m/300);
+ addEventListener('pointermove',e=>{for(const svg of document.querySelectorAll('.pbn svg.pz,.fscene svg.pz')){const b=svg.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.36,dx=e.clientX-cx,dy=e.clientY-cy,m=Math.hypot(dx,dy)||1,k=Math.min(1,m/300);
   svg.querySelector('.pup').style.transform=`translate(${(dx/m*2.4*k).toFixed(2)}px,${(dy/m*2*k).toFixed(2)}px)`}},{passive:true});
 }
-/* Floating dog/cat particles in the footer */
+/* Copies of the pet drawings need their own gradient ids */
+const sfx=(svg,s)=>svg.replace(/id="([^"]+)"/g,`id="$1${s}"`).replace(/url\(#([^)]+)\)/g,`url(#$1${s})`);
+const petKind=p=>p&&p.pet==='cat'?'cat':p&&p.pet==='dog'?'dog':(Math.random()<.5?'cat':'dog');
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+/* Footer: a little scene with the animated dog and cat */
 function footerFx(){
- const f=$('footer.ft');if(!f||f.querySelector('.fpart'))return;
- const icons=['paw','dog','cat','heart','treats','paw','cat','dog','star','paw','heart','dog','cat','paw','treats','star'];
- f.insertAdjacentHTML('afterbegin',`<div class="fpart" aria-hidden="true">${icons.map((k,i)=>`<i style="--x:${(i*6.3+Math.random()*4)%100}%;--d:${14+Math.random()*12}s;--dl:${-Math.random()*20}s;--s:${.7+Math.random()*1.1};--o:${.06+Math.random()*.12}">${k==='paw'?PAWSVG:ic(k)}</i>`).join('')}</div>`);
+ const f=$('footer.ft');if(!f||f.querySelector('.fscene'))return;
+ const hearts=[...Array(10)].map((_,i)=>`<i style="--x:${i<5?8+i*4:72+(i-5)*4}%;--d:${3.5+Math.random()*2.5}s;--dl:${-Math.random()*6}s;--s:${.6+Math.random()*.7}">${i%3?HEART:PAWSVG}</i>`).join('');
+ f.insertAdjacentHTML('afterbegin',`<div class="fscene" aria-hidden="true"><div class="w fsw">
+  <svg class="pz pdog fdog" viewBox="0 0 220 240">${sfx(DOGR,'F')}</svg>
+  <div class="ftalk"><b>Happy pets, happy homes</b><span>${HEART} Loved by dogs &amp; cats across Canada ${HEART}</span></div>
+  <svg class="pz pcat fcat" viewBox="0 0 220 240">${sfx(CATR,'F')}</svg>
+  <div class="fhearts">${hearts}</div></div><div class="fground"></div></div>`);
+}
+/* Add to cart: the pet carries the product up to the cart, then a small card slides in */
+function burstAt(r){
+ const box=document.createElement('div');box.className='fxl';box.setAttribute('aria-hidden','true');document.body.appendChild(box);
+ const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2,d=30+Math.random()*22,e=document.createElement('i');e.className='fxb c'+(i%3);e.innerHTML=i%2?HEART:PAWSVG;
+  e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--s:${.6+Math.random()*.5};--r:${Math.random()*60-30}deg`;box.appendChild(e)}
+ setTimeout(()=>box.remove(),900);
+}
+function flyToCart(btn,p,kind){
+ const cbEl=$('#cb'),cb=cbEl.getBoundingClientRect(),r=btn.getBoundingClientRect();
+ if(RM||!cb.width||!r.width)return Promise.resolve();
+ const el=document.createElement('div');el.className='flyer';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<i class="wing l"></i><i class="wing r"></i><svg class="pz p${kind}" viewBox="0 0 220 240">${sfx(kind==='cat'?CATR:DOGR,'Y')}</svg><span class="fprod" style="background:${tint(p)}">${pic(p)}</span>`;
+ document.body.appendChild(el);
+ const W=96,H=104,sx=r.left+r.width/2-W/2,sy=r.top+r.height/2-H/2,ex=cb.left+cb.width/2-W/2,ey=cb.top+cb.height/2-H/2,mx=(sx+ex)/2,my=Math.max(10,Math.min(sy,ey)-150);
+ const a=el.animate([
+  {transform:`translate(${sx}px,${sy}px) scale(.3)`,opacity:0},
+  {transform:`translate(${sx}px,${sy-50}px) scale(1) rotate(-6deg)`,opacity:1,offset:.2},
+  {transform:`translate(${sx}px,${sy-36}px) scale(1.05,.95)`,offset:.28},
+  {transform:`translate(${mx}px,${my}px) scale(1) rotate(10deg)`,offset:.62},
+  {transform:`translate(${ex}px,${ey}px) scale(.22) rotate(-18deg)`,opacity:.5}],{duration:1250,easing:'cubic-bezier(.4,.05,.35,1)'});
+ return a.finished.then(()=>{el.remove();burstAt(cb);cbEl.classList.remove('bump');void cbEl.offsetWidth;cbEl.classList.add('bump')}).catch(()=>el.remove());
+}
+let popT;
+function addPop(p,size,q,kind){
+ let el=$('#addpop');
+ if(!el){el=document.createElement('aside');el.id='addpop';el.className='addpop';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);
+  el.addEventListener('mouseenter',()=>{clearTimeout(popT);el.classList.add('hold')});el.addEventListener('mouseleave',()=>{el.classList.remove('hold');popT=setTimeout(hidePop,2500)})}
+ const items=cartItems(),sub=cartSub(),need=SHIP.freeCA-sub,n=items.reduce((s,i)=>s+i.q,0);
+ el.innerHTML=`<div class="aph"><span class="apet"><svg class="pz p${kind}" viewBox="${kind==='cat'?'60 34 100 106':'48 42 124 112'}">${sfx(kind==='cat'?CATR:DOGR,'P')}</svg><i class="h1">${HEART}</i><i class="h2">${HEART}</i></span>
+ <div><b>${ic('check')} Added to your cart!</b><span>Your ${kind} is going to love this</span></div><button class="ib" data-a="apx" aria-label="Close">${ic('x')}</button></div>
+ <div class="apr"><span class="im" style="background:${tint(p)}">${pic(p)}</span><span><b>${esc(p.n)}</b><span class="mut small">${size?esc(size)+' · ':''}Qty ${q}</span></span><b>${money(priceOf(p,size)*q)}</b></div>
+ <div class="apfs"><span>${need>0?`Add <b>${money(need)}</b> for <b>free shipping</b>`:`${ic('truck')} <b>Free shipping unlocked!</b>`}</span><div class="prog"><i style="width:${Math.min(100,sub/SHIP.freeCA*100)}%"></i></div></div>
+ <div class="apb"><button class="btn o sm" data-a="apview">${ic('cart')} View cart (${n})</button><a class="btn p sm" href="/checkout">Checkout · ${money(sub)}</a></div><div class="aptime"><i></i></div>`;
+ el.classList.remove('on','hold');void el.offsetWidth;el.classList.add('on');
+ clearTimeout(popT);popT=setTimeout(hidePop,5000);
+}
+const hidePop=()=>{const el=$('#addpop');if(el)el.classList.remove('on')};
+function celebrate(btn,p,size,q){
+ if(!p)return;size=size??(p.sz?p.sz[0][0]:null);const kind=petKind(p);
+ if(btn&&btn.isConnected)flyToCart(btn,p,kind).then(()=>addPop(p,size,q,kind));else addPop(p,size,q,kind);
 }
 
 const app=$('#app');
@@ -374,7 +424,6 @@ function addCart(id,size,q){
  const p=prodById(id);if(!p)return;size=size??(p.sz?p.sz[0][0]:null);
  const ex=cart.find(c=>c.id===id&&c.size===size);if(ex)ex.q+=q;else cart.push({id,size,q});
  persist();hdr();st.added=p.n+(size?' · '+size:'');track('cart',{pid:id});
- const cb=$('#cb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
 }
 
 /* router */
@@ -390,7 +439,7 @@ function go(keep){
  else if(path==='/track')html=trackPage();
  else if(path==='/help')html=help();
  else html=`<div class="w band">${empty('Page not found','The page you’re looking for has moved or doesn’t exist.','/','Back to home')}</div>`;
- app.innerHTML=html;
+ app.innerHTML=html;if(path==='/checkout')hidePop();
  document.body.classList.toggle('cof',path==='/checkout');
  if(path.startsWith('/p/')){const p=prodBySlug(decodeURIComponent(path.slice(3)));if(p)title=p.n+' | Tail Trail'}
  else if(path.startsWith('/c/'))title=(CATS[decodeURIComponent(path.slice(3))]||'Shop')+' | Tail Trail';
@@ -477,7 +526,7 @@ document.addEventListener('click',e=>{
    e.preventDefault();$('#sugg').hidden=true;if(!$('#chat').hidden&&!a.closest('#chat')===false&&innerWidth<640)chatUI(false);nav(u.href);return}
  }
  const b=e.target.closest('[data-a]');if(!b)return;const act=b.dataset.a,id=+b.dataset.id;
- if(act==='add'){addCart(id,null,1);openCart(true)}
+ if(act==='add'){addCart(id,null,1);celebrate(b,prodById(id),null,1)}
  else if(act==='buy'){addCart(id,null,1);nav('/checkout')}
  else if(act==='wish'){e.preventDefault();wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];persist();const on=wish.includes(id);document.querySelectorAll(`[data-a="wish"][data-id="${id}"]`).forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});hdr();toast(on?'Saved to wishlist':'Removed from wishlist')}
  else if(act==='cart-open')openCart(true);
@@ -489,7 +538,9 @@ document.addEventListener('click',e=>{
  else if(act==='size'){st.pdp.size=b.dataset.s;go(true)}
  else if(act==='img'){st.pdp.img=+b.dataset.i;go(true)}
  else if(act==='pq'){st.pdp.q=Math.max(1,st.pdp.q+ +b.dataset.d);$('#pqv').textContent=st.pdp.q}
- else if(act==='padd'){addCart(st.pdp.id,st.pdp.size,st.pdp.q);openCart(true)}
+ else if(act==='padd'){addCart(st.pdp.id,st.pdp.size,st.pdp.q);celebrate(b,prodById(st.pdp.id),st.pdp.size,st.pdp.q)}
+ else if(act==='apx')hidePop();
+ else if(act==='apview'){hidePop();openCart(true)}
  else if(act==='pbuy'){addCart(st.pdp.id,st.pdp.size,st.pdp.q);nav('/checkout')}
  else if(act==='apt'){st.co.apt=true;const v=formVals();save('tt_contact',v);go(true);$('#ad2')?.focus()}
  else if(act==='sumt'){st.co.sum=!st.co.sum;$('#sum').innerHTML=summary()}
